@@ -59,7 +59,7 @@ export function About({ title = '你好，我是 weizwz' }: AboutProps) {
         <Card className='lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between blueprint-dots' hover={false}>
           <div>
             <p className='text-gray-600 dark:text-slate-300 text-base md:text-lg leading-relaxed mb-8'>
-              一名充满热情的全栈开发工程师，专注于构建高质量的 Web 应用、开发者工具与现代交互体验。熟练掌握前后端现代 Web 技术栈，致力于通过工程化与极简设计解决实际问题。
+              一名充满热情的全栈开发工程师，同时也是一位热爱分享的自媒体博主。专注于构建高质量的 Web 应用、开发者工具与现代交互体验，并持续分享最新的 AI 教程、实用软件与精选资源。
             </p>
           </div>
 

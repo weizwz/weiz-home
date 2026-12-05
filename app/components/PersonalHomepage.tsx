@@ -171,11 +171,11 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
 
                 <h1 className='animate-hero-enter hero-delay-1 text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold tracking-tighter leading-[1.06] text-balance'>
                   <span className='block'>
-                    <span className='text-gray-950 dark:text-white'>WEIZWZ </span>
-                    <span className='text-gray-400 dark:text-slate-500'>CODING</span>
+                    <span className='text-gray-950 dark:text-white'>SHARE </span>
+                    <span className='text-gray-400 dark:text-slate-500'>AI WORLD</span>
                   </span>
                   <span className='block mt-1'>
-                    <span className='text-gray-950 dark:text-white'>ENGAGE </span>
+                    <span className='text-gray-950 dark:text-white'>EMBRACE </span>
                     <span className='bg-linear-to-r from-blue-600 via-sky-500 to-indigo-600 dark:from-blue-400 dark:via-sky-300 dark:to-indigo-400 text-transparent bg-clip-text animate-gradient-flow'>
                       FUTURE
                     </span>
@@ -183,9 +183,9 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
                 </h1>
 
                 <p className='animate-hero-enter hero-delay-2 mt-6 text-base sm:text-lg font-medium text-gray-600 dark:text-slate-300 max-w-lg leading-relaxed'>
-                  分享编码世界
+                  分享 AI 世界
                   <span className='mx-2.5 text-blue-500/60 dark:text-blue-400/60'>/</span>
-                  <span className='text-gray-500 dark:text-slate-400'>拥抱现代科技生活</span>
+                  <span className='text-gray-500 dark:text-slate-400'>拥抱未来</span>
                 </p>
 
                 <div className='animate-hero-enter hero-delay-3 mt-8 flex flex-wrap items-center gap-3'>

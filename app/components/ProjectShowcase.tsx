@@ -33,11 +33,7 @@ const IMAGES = [
   'https://p.weizwz.com/cover/ThisCover_20251124_104354_aaf33287ee6a7ddd.webp'
 ]
 
-const HIGHLIGHTS = [
-  '内置博客、公众号、小红书与视频号常用比例模板',
-  '集成 Iconify 海量矢量图标与 Unsplash 高清图库',
-  '纯前端实时渲染导出 PNG / WebP，零门槛上手'
-]
+const HIGHLIGHTS = ['内置博客、公众号、小红书等常用比例模板', '集成海量图标与高清图库，支持丰富的自定义配置', '纯前端实时渲染导出 PNG / WebP，快速出图']
 
 export function ProjectShowcase({
   title = 'ThisCover',

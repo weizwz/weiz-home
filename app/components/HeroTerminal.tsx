@@ -18,7 +18,7 @@ const TABS: TabItem[] = [
   name: "weizwz",
   role: "Full-Stack Developer",
   focus: ["Web Architecture", "UI Engineering", "DX"],
-  motto: "分享编码世界 · 拥抱现代科技生活",
+  motto: "分享 AI 世界 · 拥抱未来",
   blog: "${config.blog.url}",
 }`,
   },
