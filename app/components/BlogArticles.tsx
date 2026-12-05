@@ -12,7 +12,7 @@ interface BlogArticlesProps {
   articles?: Article[]
 }
 
-export function BlogArticles({ title = '最新文章', subtitle = '分享最新的技术趋势、编程技巧和开发心得', articles = [] }: BlogArticlesProps) {
+export function BlogArticles({ title = '最新文章', subtitle = '分享技术、探索AI，一起漫游科技未来与生活百态', articles = [] }: BlogArticlesProps) {
   const [activeCategory, setActiveCategory] = useState<string>('全部')
   const [showAll, setShowAll] = useState(false)
 

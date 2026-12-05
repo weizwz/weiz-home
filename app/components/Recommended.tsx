@@ -96,7 +96,8 @@ const PRODUCTS: Product[] = [
     imageAlt: 'hexo 博客导航插件',
     link: 'https://note.weizwz.com/hexo/extend/hexo-butterfly-recommend',
     highlights: ['专为 Butterfly 主题深度适配，零侵入集成', '支持自定义卡片封面、描述与权重排序', '开源发布于 npm，开箱配置即生效'],
-    stack: ['Hexo', 'JavaScript', 'Pug / Stylus']
+    stack: ['Hexo', 'JavaScript', 'Pug / Stylus'],
+    border: true
   },
   {
     id: 7,
@@ -301,10 +302,7 @@ export function Recommended({ title = '推荐项目', subtitle = '探索我构�
                   ? 'p-1.5 rounded-xl bg-gray-950/3 dark:bg-white/3 border border-gray-950/8 dark:border-white/10 hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors'
                   : ''
               }`}>
-              <div
-                className={`w-full aspect-16/10 rounded-lg overflow-hidden ${
-                  activeProduct.border ? 'bg-gray-100 dark:bg-gray-950' : ''
-                }`}>
+              <div className={`w-full aspect-16/10 rounded-lg overflow-hidden ${activeProduct.border ? 'bg-gray-100 dark:bg-gray-950' : ''}`}>
                 <img
                   src={activeProduct.image}
                   alt={activeProduct.imageAlt}

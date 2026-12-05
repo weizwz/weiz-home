@@ -91,7 +91,7 @@ export function ProjectShowcase({
         <div className='text-left space-y-5 lg:col-span-5'>
           <div>
             <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>{subTitle}</span>
-            <h2 className='text-3xl md:text-5xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight mt-2'>{title}</h2>
+            <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight mt-2'>{title}</h2>
           </div>
 
           <p className='text-base md:text-lg text-gray-600 dark:text-slate-400 leading-relaxed'>{description}</p>
