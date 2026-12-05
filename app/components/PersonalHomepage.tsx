@@ -159,7 +159,7 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
           onClose={() => setMobileMenuOpen(false)}
           open={mobileMenuOpen}
           closable={false}
-          width={300}
+          size={300}
         >
           <div className="p-4">
             <div className="flex justify-between items-center mb-6">

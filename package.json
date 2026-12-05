@@ -11,29 +11,27 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@ant-design/cssinjs": "^1.24.0",
-    "@ant-design/icons": "^6.0.0",
-    "@ant-design/v5-patch-for-react-19": "^1.0.3",
-    "@iconify/react": "^6.0.2",
-    "antd": "^5.26.2",
-    "isbot": "^5.1.27",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router": "^7.9.6"
+    "@ant-design/cssinjs": "~2.1.2",
+    "@ant-design/icons": "^6.3.4",
+    "@iconify/react": "^6.0.4",
+    "antd": "^6.7.2",
+    "isbot": "^5.2.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@react-router/cloudflare": "^7.9.6",
-    "@react-router/dev": "^7.9.6",
-    "@tailwindcss/vite": "^4.1.4",
-    "@types/node": "^20",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "baseline-browser-mapping": "^2.10.32",
-    "sass-embedded": "^1.89.2",
-    "tailwindcss": "^4.1.4",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.3",
-    "vite-tsconfig-paths": "^5.1.4",
-    "wrangler": "^4.50.0"
+    "@react-router/cloudflare": "^8.5.3",
+    "@react-router/dev": "^8.5.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "baseline-browser-mapping": "^2.11.42",
+    "sass-embedded": "^1.108.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
   }
 }
