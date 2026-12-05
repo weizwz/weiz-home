@@ -169,7 +169,27 @@ html.dark body {
   animation: progress-x 5s linear forwards;
 }
 
+@keyframes dot-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0.12;
+  }
+}
+
+.animate-dot-breathe {
+  animation: dot-breathe 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-dot-breathe {
+    animation: none;
+    opacity: 0.3;
+  }
   .animate-hero-enter {
     animation-name: fade-only;
     animation-duration: 0.25s;

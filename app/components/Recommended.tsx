@@ -306,7 +306,7 @@ export function Recommended({ title = '推荐项目', subtitle = '探索我构�
                 <img
                   src={activeProduct.image}
                   alt={activeProduct.imageAlt}
-                  className='w-full h-full object-cover object-top group-hover:scale-[1.015] transition-transform duration-300'
+                  className='w-full h-full object-cover object-top group-hover:scale-[1.015] transition-transform duration-300 rounded-lg'
                 />
               </div>
             </a>

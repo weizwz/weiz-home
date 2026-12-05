@@ -155,8 +155,8 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
               <div className='lg:col-span-6 text-left'>
                 <div className='animate-hero-enter flex flex-wrap items-center gap-2.5 mb-7'>
                   <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/90 dark:bg-blue-500/12 border border-blue-200/80 dark:border-blue-400/25 shadow-2xs'>
-                    <span className='relative flex h-2 w-2'>
-                      <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60' />
+                    <span className='relative flex h-2 w-2 shrink-0'>
+                      <span className='animate-dot-breathe absolute inline-flex h-full w-full rounded-full bg-blue-500 dark:bg-blue-400' />
                       <span className='relative inline-flex rounded-full h-2 w-2 bg-blue-600 dark:bg-blue-400' />
                     </span>
                     <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>

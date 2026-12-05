@@ -3,7 +3,6 @@ import { Button } from 'antd'
 import { ArrowRightOutlined } from '@ant-design/icons'
 import type { Article } from '../types/article'
 import { Section } from './common/Section'
-import { Card } from './common/Card'
 import MyIcon from './common/Icon'
 
 interface BlogArticlesProps {
@@ -35,16 +34,16 @@ export function BlogArticles({ title = '最新文章', subtitle = '分享技术�
     return null
   }
 
-  const getTagStyle = (category: string) => {
+  const getCategoryDot = (category: string) => {
     switch (category) {
       case '资源':
-        return 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/20'
+        return 'bg-emerald-500'
       case '技术':
-        return 'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-500/20'
+        return 'bg-blue-500'
       case '博客':
-        return 'bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-200/70 dark:border-purple-500/20'
+        return 'bg-purple-500'
       default:
-        return 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-slate-300 border-gray-200/70 dark:border-white/10'
+        return 'bg-gray-400 dark:bg-slate-400'
     }
   }
 
@@ -89,33 +88,45 @@ export function BlogArticles({ title = '最新文章', subtitle = '分享技术�
           </div>
         </div>
 
-        {/* 3-Column Engineering Index Grid */}
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
-          {visibleArticles.map((article) => (
-            <a key={article.id} href={article.link} target='_blank' rel='noreferrer' className='block group h-full'>
-              <Card className='h-full p-6 flex flex-col text-left'>
-                <div className='flex justify-between items-center mb-5'>
-                  <span className={`px-2.5 py-0.5 rounded-md border text-xs font-medium ${getTagStyle(article.category)}`}>{article.category}</span>
-                  <MyIcon tag={article.styleName} customClass='w-8 h-8' />
+        {/* 3-Column Tailwind Hatch-Framed Grid */}
+        <div className='blueprint-hatch border border-gray-950/10 dark:border-white/10 p-2.5 sm:p-3 rounded-2xl'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3'>
+            {visibleArticles.map((article, index) => (
+              <a
+                key={article.id}
+                href={article.link}
+                target='_blank'
+                rel='noreferrer'
+                className='group h-full rounded-xl bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 border border-gray-950/10 dark:border-white/10 hover:border-gray-950/20 dark:hover:border-white/20 p-5 sm:p-6 flex flex-col text-left transition-colors duration-150'>
+                <div className='flex justify-between items-center mb-4'>
+                  <span className='inline-flex items-center gap-2 font-mono text-xs text-gray-600 dark:text-slate-300'>
+                    <span className={`w-1.5 h-1.5 rounded-full ${getCategoryDot(article.category)}`} />
+                    <span className='text-gray-400 dark:text-slate-500'>{String(index + 1).padStart(2, '0')}</span>
+                    <span className='text-gray-300 dark:text-slate-600'>/</span>
+                    <span>{article.category}</span>
+                  </span>
+                  <div className='w-8 h-8 rounded-lg bg-gray-950/2.5 dark:bg-white/4 border border-gray-950/8 dark:border-white/10 flex items-center justify-center shrink-0'>
+                    <MyIcon tag={article.styleName} customClass='w-5 h-5' />
+                  </div>
                 </div>
 
-                <div className='grow flex flex-col items-start mb-6'>
-                  <h3 className='w-full text-lg font-semibold text-gray-950 dark:text-white mb-2.5 line-clamp-1 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
+                <div className='grow flex flex-col items-start mb-4'>
+                  <h3 className='w-full text-base sm:text-lg font-semibold tracking-tight text-gray-950 dark:text-white mb-2 line-clamp-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
                     {article.title}
                   </h3>
-                  <p className='text-gray-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 w-full'>{article.description}</p>
+                  <p className='text-gray-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-2 w-full'>{article.description}</p>
                 </div>
 
-                <div className='mt-auto pt-4 border-t border-gray-950/6 dark:border-white/8 w-full flex justify-between items-center'>
-                  <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>{article.date}</span>
+                <div className='mt-auto pt-3 border-t border-gray-950/6 dark:border-white/8 w-full flex justify-between items-center'>
+                  <span className='font-mono text-xs text-gray-400 dark:text-slate-500 tabular-nums'>{article.date}</span>
                   <span className='inline-flex items-center text-gray-900 dark:text-slate-200 font-medium text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
                     阅读文章
                     <ArrowRightOutlined className='ml-1.5 text-[10px] transform group-hover:translate-x-0.5 transition-transform' />
                   </span>
                 </div>
-              </Card>
-            </a>
-          ))}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Expand / Collapse Toggle */}
