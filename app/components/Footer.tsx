@@ -1,5 +1,6 @@
 import { DesktopOutlined, MoonOutlined, SunOutlined } from '@ant-design/icons'
 import { config } from '../config'
+import { useI18n, type Locale } from './I18nProvider'
 import { useTheme, type ThemeMode } from './ThemeProvider'
 
 const STACK_LINKS = [
@@ -14,11 +15,17 @@ const STACK_LINKS = [
 
 export function Footer() {
   const { themeMode, setThemeMode } = useTheme()
+  const { locale, setLocale, t } = useI18n()
 
   const themeOptions: { value: ThemeMode; label: string; icon: React.ReactNode }[] = [
-    { value: 'system', label: '跟随系统', icon: <DesktopOutlined /> },
-    { value: 'light', label: '浅色', icon: <SunOutlined /> },
-    { value: 'dark', label: '深色', icon: <MoonOutlined /> }
+    { value: 'system', label: t.footer.themeSystem, icon: <DesktopOutlined /> },
+    { value: 'light', label: t.footer.themeLight, icon: <SunOutlined /> },
+    { value: 'dark', label: t.footer.themeDark, icon: <MoonOutlined /> }
+  ]
+
+  const localeOptions: { value: Locale; label: string }[] = [
+    { value: 'zh', label: '中' },
+    { value: 'en', label: 'EN' }
   ]
 
   return (
@@ -40,31 +47,58 @@ export function Footer() {
             </a>
           </p>
 
-          {/* 3-State Theme Switcher (System / Light / Dark) */}
-          <div
-            role='radiogroup'
-            aria-label='主题模式切换'
-            className='inline-flex items-center p-1 rounded-full bg-gray-950/4 dark:bg-white/6 border border-gray-950/8 dark:border-white/10'>
-            {themeOptions.map((opt) => {
-              const active = themeMode === opt.value
-              return (
-                <button
-                  key={opt.value}
-                  type='button'
-                  role='radio'
-                  aria-checked={active}
-                  aria-label={opt.label}
-                  title={opt.label}
-                  onClick={() => setThemeMode(opt.value)}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all cursor-pointer ${
-                    active
-                      ? 'bg-white dark:bg-gray-800 text-gray-950 dark:text-white shadow-xs ring-1 ring-gray-950/10 dark:ring-white/15'
-                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
-                  }`}>
-                  {opt.icon}
-                </button>
-              )
-            })}
+          <div className='flex items-center gap-2.5'>
+            {/* Language Switcher (中 / EN) */}
+            <div
+              role='radiogroup'
+              aria-label={t.footer.languageLabel}
+              className='inline-flex items-center p-1 rounded-full bg-gray-950/4 dark:bg-white/6 border border-gray-950/8 dark:border-white/10'>
+              {localeOptions.map((opt) => {
+                const active = locale === opt.value
+                return (
+                  <button
+                    key={opt.value}
+                    type='button'
+                    role='radio'
+                    aria-checked={active}
+                    onClick={() => setLocale(opt.value)}
+                    className={`h-7 px-2.5 rounded-full flex items-center justify-center font-mono text-xs transition-all cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-gray-800 text-gray-950 dark:text-white shadow-xs ring-1 ring-gray-950/10 dark:ring-white/15'
+                        : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
+                    }`}>
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* 3-State Theme Switcher (System / Light / Dark) */}
+            <div
+              role='radiogroup'
+              aria-label={t.footer.themeLabel}
+              className='inline-flex items-center p-1 rounded-full bg-gray-950/4 dark:bg-white/6 border border-gray-950/8 dark:border-white/10'>
+              {themeOptions.map((opt) => {
+                const active = themeMode === opt.value
+                return (
+                  <button
+                    key={opt.value}
+                    type='button'
+                    role='radio'
+                    aria-checked={active}
+                    aria-label={opt.label}
+                    title={opt.label}
+                    onClick={() => setThemeMode(opt.value)}
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-gray-800 text-gray-950 dark:text-white shadow-xs ring-1 ring-gray-950/10 dark:ring-white/15'
+                        : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
+                    }`}>
+                    {opt.icon}
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
 

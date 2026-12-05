@@ -1,8 +1,9 @@
 import { useState, Suspense, lazy } from 'react'
-import { Avatar, Button, Drawer, Spin } from 'antd'
+import { Avatar, Button, Drawer, Dropdown, Spin, type MenuProps } from 'antd'
 import { GithubOutlined, MailOutlined, MenuOutlined, ReadOutlined, CloseOutlined, SunOutlined, MoonOutlined, ArrowRightOutlined } from '@ant-design/icons'
 import type { Article } from '../types/article'
 import { config } from '../config'
+import { useI18n, type Locale } from './I18nProvider'
 import { useTheme } from './ThemeProvider'
 import { HeroTerminal } from './HeroTerminal'
 
@@ -18,10 +19,16 @@ interface PersonalHomepageProps {
 }
 
 export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
+  const { locale, t, setLocale, toggleLocale } = useI18n()
   const navItems = [
-    { title: '推荐', id: 'recommend' },
-    { title: '文章', id: 'article' },
-    { title: '关于', id: 'about' }
+    { title: t.nav.recommend, id: 'recommend' },
+    { title: t.nav.article, id: 'article' },
+    { title: t.nav.about, id: 'about' }
+  ]
+
+  const languageMenuItems: MenuProps['items'] = [
+    { key: 'zh', label: '中文' },
+    { key: 'en', label: 'English' }
   ]
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -60,18 +67,55 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
 
             <span className='hidden md:inline-block h-4 w-px bg-gray-950/10 dark:bg-white/10' />
 
+            {/* Language Dropdown */}
+            <Dropdown
+              menu={{
+                items: languageMenuItems,
+                selectable: true,
+                selectedKeys: [locale],
+                onClick: ({ key }) => setLocale(key as Locale)
+              }}
+              placement='bottom'
+              trigger={['hover', 'click']}>
+              <Button
+                type='text'
+                aria-label={t.nav.toggleLanguage}
+                className='flex! items-center gap-1.5 font-mono text-xs! font-medium text-gray-700! dark:text-slate-200! px-2.5! rounded-lg!'>
+                <svg
+                  xmlns='http://www.w3.org/2000/svg'
+                  width='24'
+                  height='24'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  strokeWidth='2'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  className='w-3.5 h-3.5'
+                  aria-hidden='true'>
+                  <path d='m5 8 6 6' />
+                  <path d='m4 14 6-6 2-3' />
+                  <path d='M2 5h12' />
+                  <path d='M7 2h1' />
+                  <path d='m22 22-5-10-5 10' />
+                  <path d='M14 18h6' />
+                </svg>
+                <span className='hidden sm:inline'>{locale === 'zh' ? 'ZH' : 'EN'}</span>
+              </Button>
+            </Dropdown>
+
             {/* Theme Toggle */}
             <Button
               type='text'
               icon={resolvedTheme === 'dark' ? <SunOutlined /> : <MoonOutlined />}
               onClick={toggleTheme}
-              aria-label='切换主题'
+              aria-label={t.nav.toggleTheme}
               className='flex! items-center justify-center text-gray-600 dark:text-slate-300'
             />
 
             {/* Blog CTA */}
             <Button type='primary' href={config.blog.url} target='_blank' className='hidden sm:inline-flex items-center font-medium'>
-              博客
+              {t.nav.blog}
             </Button>
 
             {/* Mobile Menu Trigger */}
@@ -80,7 +124,7 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
               icon={<MenuOutlined />}
               onClick={() => setMobileMenuOpen(true)}
               className='md:hidden! flex! items-center justify-center'
-              aria-label='打开菜单'
+              aria-label={t.nav.openMenu}
             />
           </div>
         </div>
@@ -94,7 +138,7 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
                 <span className='font-semibold text-base'>weizwz</span>
                 <span className='font-mono text-xs text-gray-400'>/ home</span>
               </div>
-              <Button type='text' icon={<CloseOutlined />} onClick={() => setMobileMenuOpen(false)} aria-label='关闭菜单' />
+              <Button type='text' icon={<CloseOutlined />} onClick={() => setMobileMenuOpen(false)} aria-label={t.nav.closeMenu} />
             </div>
 
             <div className='flex flex-col gap-1'>
@@ -114,10 +158,13 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
 
             <div className='mt-6 pt-4 border-t border-gray-950/8 dark:border-white/10 flex flex-col gap-2.5'>
               <Button type='primary' icon={<ReadOutlined />} href={config.blog.url} target='_blank' block>
-                访问博客
+                {t.nav.visitBlog}
               </Button>
               <Button icon={<MailOutlined />} href={config.social.email} block>
-                发送邮件
+                {t.nav.sendEmail}
+              </Button>
+              <Button onClick={toggleLocale} block className='font-mono text-xs'>
+                {locale === 'zh' ? 'Switch to English' : '切换为中文'}
               </Button>
             </div>
           </div>
@@ -159,9 +206,7 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
                       <span className='animate-dot-breathe absolute inline-flex h-full w-full rounded-full bg-blue-500 dark:bg-blue-400' />
                       <span className='relative inline-flex rounded-full h-2 w-2 bg-blue-600 dark:bg-blue-400' />
                     </span>
-                    <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>
-                      FULL-STACK DEVELOPER
-                    </span>
+                    <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>FULL-STACK DEVELOPER</span>
                   </div>
                   <span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-gray-900/70 border border-gray-950/8 dark:border-white/10 font-mono text-xs text-gray-600 dark:text-slate-300'>
                     <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
@@ -183,9 +228,9 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
                 </h1>
 
                 <p className='animate-hero-enter hero-delay-2 mt-6 text-base sm:text-lg font-medium text-gray-600 dark:text-slate-300 max-w-lg leading-relaxed'>
-                  分享 AI 世界
+                  {t.hero.subtitleLeft}
                   <span className='mx-2.5 text-blue-500/60 dark:text-blue-400/60'>/</span>
-                  <span className='text-gray-500 dark:text-slate-400'>拥抱未来</span>
+                  <span className='text-gray-500 dark:text-slate-400'>{t.hero.subtitleRight}</span>
                 </p>
 
                 <div className='animate-hero-enter hero-delay-3 mt-8 flex flex-wrap items-center gap-3'>
@@ -196,7 +241,7 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
                     icon={<ArrowRightOutlined />}
                     iconPlacement='end'
                     className='font-medium shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/25 active:scale-[0.98] transition-all'>
-                    了解我
+                    {t.hero.aboutBtn}
                   </Button>
                   <Button
                     size='large'

@@ -1,6 +1,7 @@
 import { ArrowRightOutlined, CloseOutlined, EyeOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
+import { useI18n } from './I18nProvider'
 import { Section } from './common/Section'
 import { BrowserFrame } from './common/BrowserFrame'
 import { TechStack } from './common/TechStack'
@@ -33,17 +34,16 @@ const IMAGES = [
   'https://p.weizwz.com/cover/ThisCover_20251124_104354_aaf33287ee6a7ddd.webp'
 ]
 
-const HIGHLIGHTS = ['内置博客、公众号、小红书等常用比例模板', '集成海量图标与高清图库，支持丰富的自定义配置', '纯前端实时渲染导出 PNG / WebP，快速出图']
-
 export function ProjectShowcase({
-  title = 'ThisCover',
-  subTitle = '02 / Cover Generator',
-  description = '一个免费、漂亮的封面生成器，提供丰富的素材和众多模板。支持多种格式导出，让每个人都能轻松制作出专业级的封面设计。无需设计经验，点点点即可完成精美封面制作。',
-  primaryButtonText = '立即体验',
-  secondaryButtonText = '了解更多',
+  title,
+  subTitle,
+  description,
+  primaryButtonText,
+  secondaryButtonText,
   primaryButtonLink = 'https://cover.weizwz.com/editor/',
   secondaryButtonLink = 'https://cover.weizwz.com/'
 }: ProjectShowcaseProps) {
+  const { t } = useI18n()
   const [previewSrc, setPreviewSrc] = useState<string | null>(null)
   const [lastPreviewSrc, setLastPreviewSrc] = useState<string>(IMAGES[0])
 
@@ -90,14 +90,14 @@ export function ProjectShowcase({
         {/* Left Column: Content */}
         <div className='text-left space-y-5 lg:col-span-5'>
           <div>
-            <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>{subTitle}</span>
-            <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight mt-2'>{title}</h2>
+            <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>{subTitle ?? t.projectShowcase.subTitle}</span>
+            <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight mt-2'>{title ?? t.projectShowcase.title}</h2>
           </div>
 
-          <p className='text-base md:text-lg text-gray-600 dark:text-slate-400 leading-relaxed'>{description}</p>
+          <p className='text-base md:text-lg text-gray-600 dark:text-slate-400 leading-relaxed'>{description ?? t.projectShowcase.description}</p>
 
           <ul className='space-y-2.5'>
-            {HIGHLIGHTS.map((item) => (
+            {t.projectShowcase.highlights.map((item) => (
               <li key={item} className='flex items-start gap-2.5 text-sm text-gray-700 dark:text-slate-300'>
                 <span className='w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 mt-2 shrink-0' />
                 <span>{item}</span>
@@ -109,10 +109,10 @@ export function ProjectShowcase({
 
           <div className='flex flex-wrap gap-3 pt-2'>
             <Button type='primary' size='large' href={primaryButtonLink} target='_blank' className='w-full sm:w-auto font-medium'>
-              {primaryButtonText}
+              {primaryButtonText ?? t.projectShowcase.primaryButtonText}
             </Button>
             <Button size='large' href={secondaryButtonLink} target='_blank' className='w-full sm:w-auto font-medium'>
-              {secondaryButtonText}
+              {secondaryButtonText ?? t.projectShowcase.secondaryButtonText}
             </Button>
           </div>
         </div>
@@ -139,11 +139,11 @@ export function ProjectShowcase({
                               key={`${copyIndex}-${j}`}
                               type='button'
                               onClick={() => handleOpenPreview(src)}
-                              aria-label='查看大图'
+                              aria-label={t.projectShowcase.viewLarger}
                               className='group/item relative w-full h-fit rounded-lg border border-gray-950/8 dark:border-white/10 hover:border-blue-500/60 dark:hover:border-blue-400/60 overflow-hidden bg-white dark:bg-gray-950 transition-all duration-200 hover:-translate-y-0.5 block p-0 cursor-pointer'>
                               <img
                                 src={src}
-                                alt='ThisCover 生成的封面示例'
+                                alt={t.projectShowcase.imageAlt}
                                 loading='lazy'
                                 className='w-full h-auto block object-cover transition-transform duration-300 group-hover/item:scale-[1.03]'
                               />
@@ -152,7 +152,7 @@ export function ProjectShowcase({
                               <span className='absolute inset-0 bg-gray-950/25 opacity-0 group-hover/item:opacity-100 transition-opacity duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center'>
                                 <span className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-950/80 dark:bg-gray-900/90 text-white text-xs font-medium border border-white/15 shadow-sm backdrop-blur-xs translate-y-1.5 group-hover/item:translate-y-0 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)]'>
                                   <EyeOutlined className='text-[11px]' />
-                                  查看大图
+                                  {t.projectShowcase.viewLarger}
                                 </span>
                               </span>
                             </button>
@@ -172,7 +172,7 @@ export function ProjectShowcase({
       <div
         role='dialog'
         aria-modal='true'
-        aria-label='封面作品预览'
+        aria-label={t.projectShowcase.previewTitle}
         aria-hidden={!isPreviewOpen}
         onClick={handleClosePreview}
         className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-450 ease-[cubic-bezier(0.23,1,0.32,1)] ${
@@ -188,11 +188,11 @@ export function ProjectShowcase({
             isPreviewOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-92 translate-y-4'
           }`}>
           <div className='flex items-center justify-between mb-3'>
-            <span className='text-sm font-semibold text-gray-950 dark:text-white'>封面作品预览</span>
+            <span className='text-sm font-semibold text-gray-950 dark:text-white'>{t.projectShowcase.previewTitle}</span>
             <button
               type='button'
               onClick={handleClosePreview}
-              aria-label='关闭预览弹窗'
+              aria-label={t.projectShowcase.closePreview}
               className='w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-950/5 dark:hover:bg-white/8 transition-colors cursor-pointer'>
               <CloseOutlined className='text-xs' />
             </button>
@@ -201,7 +201,7 @@ export function ProjectShowcase({
           <div className='p-1.5 rounded-xl bg-gray-950/3 dark:bg-white/3 border border-gray-950/8 dark:border-white/10'>
             <img
               src={previewSrc ?? lastPreviewSrc}
-              alt='ThisCover 封面高清预览'
+              alt={t.projectShowcase.previewAlt}
               className='w-full max-h-[65vh] object-contain rounded-lg bg-gray-100 dark:bg-gray-950'
             />
           </div>
@@ -213,7 +213,7 @@ export function ProjectShowcase({
               target='_blank'
               rel='noreferrer'
               className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white text-xs font-medium transition-colors'>
-              去制作同款
+              {t.projectShowcase.createSimilar}
               <ArrowRightOutlined className='-rotate-45 text-[11px]' />
             </a>
           </div>

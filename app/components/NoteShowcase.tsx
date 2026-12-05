@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from 'antd'
 import { DesktopOutlined, MobileOutlined, TabletOutlined } from '@ant-design/icons'
 import { config } from '../config'
+import { useI18n } from './I18nProvider'
 import { Section } from './common/Section'
 import { BrowserFrame } from './common/BrowserFrame'
 import { TechStack } from './common/TechStack'
@@ -31,14 +32,15 @@ const VIEWIMGS = [
 ]
 
 export function NoteShowcase({
-  title = '唯知笔记',
-  subtitle = '个人博客',
-  description = '基于现代 Web 技术栈构建的个人博客平台，专注于技术文章分享和知识沉淀。支持本地搜索、代码高亮、标签分类等功能。采用响应式设计，提供优秀的阅读体验。',
-  primaryButtonText = '立即访问',
-  secondaryButtonText = '站点日志',
+  title,
+  subtitle,
+  description,
+  primaryButtonText,
+  secondaryButtonText,
   primaryButtonLink = config.blog.url,
   secondaryButtonLink = config.blog.logsUrl
 }: NoteShowcaseProps) {
+  const { t } = useI18n()
   const [viewport, setViewport] = useState<ViewportKey>('desktop')
   const activeIndex = Math.max(
     0,
@@ -96,21 +98,21 @@ export function NoteShowcase({
         <div className='text-left space-y-6 lg:col-span-5'>
           <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-200/60 dark:border-blue-500/20 text-blue-700 dark:text-blue-300 font-mono text-xs font-medium'>
             <span className='w-1.5 h-1.5 rounded-full bg-blue-500' />
-            {subtitle}
+            {subtitle ?? t.noteShowcase.subtitle}
           </div>
 
-          <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight'>{title}</h2>
+          <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white tracking-tight leading-tight'>{title ?? t.noteShowcase.title}</h2>
 
-          <p className='text-base md:text-lg text-gray-600 dark:text-slate-400 leading-relaxed'>{description}</p>
+          <p className='text-base md:text-lg text-gray-600 dark:text-slate-400 leading-relaxed'>{description ?? t.noteShowcase.description}</p>
 
           <TechStack items={techStack} />
 
           <div className='flex flex-wrap gap-3 pt-2'>
             <Button type='primary' size='large' href={primaryButtonLink} target='_blank' className='w-full sm:w-auto font-medium'>
-              {primaryButtonText}
+              {primaryButtonText ?? t.noteShowcase.primaryButtonText}
             </Button>
             <Button size='large' href={secondaryButtonLink} target='_blank' className='w-full sm:w-auto font-medium'>
-              {secondaryButtonText}
+              {secondaryButtonText ?? t.noteShowcase.secondaryButtonText}
             </Button>
           </div>
         </div>

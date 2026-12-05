@@ -2,8 +2,10 @@ import { isRouteErrorResponse } from 'react-router'
 import { ConfigProvider } from 'antd'
 import type { Route } from '../+types/root'
 import { config } from '../config'
+import { useI18n } from './I18nProvider'
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { t } = useI18n()
   let message = '故障'
   let stack: string | undefined
   let is404 = false
@@ -36,19 +38,19 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
               {/* 404 文本 */}
               <div className='text-center md:text-left'>
                 <h1 className='text-gray-800 text-9xl font-bold tracking-wider uppercase'>404</h1>
-                <p className='text-gray-600 mt-4 text-2xl font-medium!'>抱歉，你访问的界面不存在</p>
+                <p className='text-gray-600 mt-4 text-2xl font-medium!'>{t.error.notFoundDesc}</p>
                 <p className='text-gray-500 text-md mt-2'>
-                  搜索文章请转移至{' '}
+                  {t.error.searchPrefix}{' '}
                   <a href='https://note.weizwz.com/' target='_blank' className='text-blue-500'>
                     note.weizwz.com
                   </a>
-                  ，或点击下方按钮返回首页
+                  {t.error.searchSuffix}
                 </p>
                 <div className='mt-8'>
                   <a
                     href='/'
                     className='bg-blue-500 hover:bg-blue-500/90 inline-block rounded-full px-8 py-3 text-lg font-semibold text-white! transition-all hover:shadow-lg'>
-                    返回首页
+                    {t.error.backHome}
                   </a>
                 </div>
               </div>
@@ -59,7 +61,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           {stack && (
             <div className='mt-8 text-left'>
               <details className='bg-red-50 border border-red-200 rounded-lg p-4'>
-                <summary className='cursor-pointer text-red-800 font-medium mb-2'>开发调试信息</summary>
+                <summary className='cursor-pointer text-red-800 font-medium mb-2'>{t.error.debugInfo}</summary>
                 <pre className='text-sm text-red-700 overflow-x-auto'>
                   <code>{stack}</code>
                 </pre>

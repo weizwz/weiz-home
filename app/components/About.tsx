@@ -1,5 +1,6 @@
 import { GithubOutlined, MailOutlined, MessageOutlined, ArrowRightOutlined } from '@ant-design/icons'
 import { config } from '../config'
+import { useI18n } from './I18nProvider'
 import { Section } from './common/Section'
 import { Card } from './common/Card'
 
@@ -7,7 +8,8 @@ interface AboutProps {
   title?: string
 }
 
-export function About({ title = '你好，我是 weizwz' }: AboutProps) {
+export function About({ title }: AboutProps) {
+  const { t } = useI18n()
   const techStack = [
     { name: 'JavaScript', dot: 'bg-amber-400' },
     { name: 'TypeScript', dot: 'bg-blue-500' },
@@ -47,17 +49,14 @@ export function About({ title = '你好，我是 weizwz' }: AboutProps) {
     <Section id='about' className='bg-gray-50/50 dark:bg-gray-950' maxWidth='max-w-7xl'>
       <div className='mb-8'>
         <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>03 / About Me</span>
-        <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white mt-2'>{title}</h2>
+        <h2 className='text-3xl md:text-4xl font-bold text-gray-950 dark:text-white mt-2'>{title ?? t.about.title}</h2>
       </div>
 
       {/* Asymmetric Bento Grid: Left Bio + Right High-Contrast Dark Status Card */}
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4'>
         <Card className='lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between blueprint-dots' hover={false}>
           <div>
-            <p className='text-gray-600 dark:text-slate-300 text-base md:text-lg leading-relaxed mb-8'>
-              一名充满热情的全栈开发工程师，同时也是一位热爱分享的自媒体博主。专注于构建高质量的 Web 应用、开发者工具与现代交互体验，并持续分享最新的 AI
-              教程、实用软件与精选资源。
-            </p>
+            <p className='text-gray-600 dark:text-slate-300 text-base md:text-lg leading-relaxed mb-8'>{t.about.bio}</p>
           </div>
 
           <div>
@@ -101,7 +100,7 @@ export function About({ title = '你好，我是 weizwz' }: AboutProps) {
               </div>
             </div>
 
-            <div className='mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400'>如果您有有趣的项目想法或合作机会，欢迎通过下方方式与我联系。</div>
+            <div className='mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400'>{t.about.contactTip}</div>
           </div>
         </div>
       </div>

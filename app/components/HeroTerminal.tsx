@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckOutlined, CopyOutlined, ExportOutlined } from '@ant-design/icons'
 import { config } from '../config'
+import { useI18n } from './I18nProvider'
 
 type TabKey = 'profile' | 'stack' | 'links'
 
@@ -10,43 +11,44 @@ interface TabItem {
   copyText: string
 }
 
-const TABS: TabItem[] = [
-  {
-    key: 'profile',
-    label: 'profile.ts',
-    copyText: `export const developer = {
+export function HeroTerminal() {
+  const { t } = useI18n()
+  const [activeTab, setActiveTab] = useState<TabKey>('profile')
+  const [copied, setCopied] = useState(false)
+
+  const tabs: TabItem[] = [
+    {
+      key: 'profile',
+      label: 'profile.ts',
+      copyText: `export const developer = {
   name: "weizwz",
   role: "Full-Stack Developer",
   focus: ["Web Architecture", "UI Engineering", "DX"],
-  motto: "分享 AI 世界 · 拥抱未来",
+  motto: "${t.hero.terminal.motto}",
   blog: "${config.blog.url}",
 }`,
-  },
-  {
-    key: 'stack',
-    label: 'stack.json',
-    copyText: `{
+    },
+    {
+      key: 'stack',
+      label: 'stack.json',
+      copyText: `{
   "frontend": ["React 19", "Vue 3", "Next.js", "Tailwind v4"],
   "ui": ["Ant Design 6", "Iconify"],
   "backend": ["Node.js", "TypeScript", "Cloudflare Workers"],
   "status": "Open to interesting ideas"
 }`,
-  },
-  {
-    key: 'links',
-    label: 'links.sh',
-    copyText: `# Quick access
-open ${config.blog.url}          # 唯知笔记
+    },
+    {
+      key: 'links',
+      label: 'links.sh',
+      copyText: `# Quick access
+open ${config.blog.url}          ${t.hero.terminal.noteComment}
 open https://cover.weizwz.com    # ThisCover
 open ${config.social.github}     # GitHub`,
-  },
-]
+    },
+  ]
 
-export function HeroTerminal() {
-  const [activeTab, setActiveTab] = useState<TabKey>('profile')
-  const [copied, setCopied] = useState(false)
-
-  const currentTab = TABS.find((t) => t.key === activeTab) ?? TABS[0]
+  const currentTab = tabs.find((tab) => tab.key === activeTab) ?? tabs[0]
 
   const handleCopy = async () => {
     try {
@@ -71,8 +73,8 @@ export function HeroTerminal() {
               <span className='w-2.5 h-2.5 rounded-full bg-emerald-400/85' />
             </div>
 
-            <div className='flex items-center gap-1 overflow-x-auto no-scrollbar' role='tablist' aria-label='开发者名片文件切换'>
-              {TABS.map((tab) => {
+            <div className='flex items-center gap-1 overflow-x-auto no-scrollbar' role='tablist' aria-label={t.hero.terminal.tabListLabel}>
+              {tabs.map((tab) => {
                 const isActive = tab.key === activeTab
                 return (
                   <button
@@ -97,7 +99,7 @@ export function HeroTerminal() {
           <button
             type='button'
             onClick={handleCopy}
-            aria-label='复制代码'
+            aria-label={t.hero.terminal.copyCode}
             className='inline-flex items-center gap-1.5 px-2 py-1 rounded-md font-mono text-[11px] text-slate-400 hover:text-white hover:bg-white/8 transition-colors cursor-pointer shrink-0'
           >
             {copied ? (
@@ -222,7 +224,7 @@ export function HeroTerminal() {
           {activeTab === 'links' && (
             <div className='space-y-1 min-w-[340px]'>
               <Line num={1}>
-                <span className='text-slate-500'># 点击链接可直接跳转</span>
+                <span className='text-slate-500'>{t.hero.terminal.linksComment}</span>
               </Line>
               <Line num={2}>
                 <span className='text-emerald-400'>$</span>{' '}
@@ -236,7 +238,7 @@ export function HeroTerminal() {
                   note.weizwz.com
                   <ExportOutlined className='text-[10px]' />
                 </a>
-                <span className='text-slate-500 ml-2'># 唯知笔记</span>
+                <span className='text-slate-500 ml-2'>{t.hero.terminal.noteComment}</span>
               </Line>
               <Line num={3}>
                 <span className='text-emerald-400'>$</span>{' '}
