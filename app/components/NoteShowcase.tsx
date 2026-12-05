@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Button } from 'antd'
+import { DesktopOutlined, MobileOutlined, TabletOutlined } from '@ant-design/icons'
 import { config } from '../config'
 import { Section } from './common/Section'
 import { BrowserFrame } from './common/BrowserFrame'
@@ -14,6 +16,14 @@ interface NoteShowcaseProps {
   secondaryButtonLink?: string
 }
 
+type ViewportKey = 'desktop' | 'tablet' | 'mobile'
+
+const VIEWPORTS: { key: ViewportKey; label: string; widthClass: string; ruler: string; icon: React.ReactNode }[] = [
+  { key: 'desktop', label: 'Desktop', widthClass: 'max-w-full', ruler: '1280px', icon: <DesktopOutlined /> },
+  { key: 'tablet', label: 'md', widthClass: 'max-w-[460px]', ruler: '768px', icon: <TabletOutlined /> },
+  { key: 'mobile', label: 'sm', widthClass: 'max-w-[300px]', ruler: '375px', icon: <MobileOutlined /> },
+]
+
 export function NoteShowcase({
   title = '唯知笔记',
   subtitle = '个人博客',
@@ -23,22 +33,57 @@ export function NoteShowcase({
   primaryButtonLink = config.blog.url,
   secondaryButtonLink = config.blog.logsUrl,
 }: NoteShowcaseProps) {
+  const [viewport, setViewport] = useState<ViewportKey>('desktop')
+  const activeViewport = VIEWPORTS.find((v) => v.key === viewport) ?? VIEWPORTS[0]
   const techStack = ['VitePress', 'Vue3', 'Cloudflare', 'Favicon API']
 
   return (
-    <Section className='bg-gray-50/60 dark:bg-gray-950' maxWidth='max-w-7xl'>
+    <Section className='bg-gray-50/50 dark:bg-gray-950' maxWidth='max-w-7xl'>
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center'>
-        {/* Left Column: Visual (Browser Frame) */}
+        {/* Left Column: Responsive Breakpoint Ruler Sandbox */}
         <div className='relative lg:col-span-7 order-last lg:order-first'>
-          <BrowserFrame url={primaryButtonLink}>
-            <div className='relative h-auto overflow-hidden bg-white dark:bg-gray-900 group'>
-              <img
-                src='https://p.weizwz.com/siteshot_note.webp'
-                alt='Blog Preview'
-                className='w-full object-top transition-transform duration-700 group-hover:scale-[1.02]'
-              />
+          {/* Breakpoint Switcher */}
+          <div className='mb-3 flex flex-wrap items-center justify-between gap-2 px-1'>
+            <div className='inline-flex items-center p-1 rounded-lg bg-gray-950/[0.04] dark:bg-white/[0.06] border border-gray-950/8 dark:border-white/10'>
+              {VIEWPORTS.map((vp) => {
+                const active = vp.key === viewport
+                return (
+                  <button
+                    key={vp.key}
+                    type='button'
+                    onClick={() => setViewport(vp.key)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-xs transition-all cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-gray-800 text-gray-950 dark:text-white shadow-2xs ring-1 ring-gray-950/8 dark:ring-white/15'
+                        : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {vp.icon}
+                    <span>{vp.label}</span>
+                  </button>
+                )
+              })}
             </div>
-          </BrowserFrame>
+            <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>
+              viewport · {activeViewport.ruler}
+            </span>
+          </div>
+
+          <div className='p-3 rounded-2xl border border-gray-950/8 dark:border-white/10 bg-white/60 dark:bg-gray-900/40 blueprint-dots'>
+            <div
+              className={`mx-auto transition-all duration-300 ease-out ${activeViewport.widthClass}`}
+            >
+              <BrowserFrame url={primaryButtonLink}>
+                <div className='relative h-auto overflow-hidden bg-white dark:bg-gray-900 group'>
+                  <img
+                    src='https://p.weizwz.com/siteshot_note.webp'
+                    alt='Blog Preview'
+                    className='w-full object-top transition-transform duration-700 group-hover:scale-[1.02]'
+                  />
+                </div>
+              </BrowserFrame>
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Content */}

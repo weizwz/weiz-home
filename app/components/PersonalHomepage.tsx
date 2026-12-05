@@ -4,6 +4,7 @@ import { GithubOutlined, MailOutlined, MenuOutlined, ReadOutlined, CloseOutlined
 import type { Article } from '../types/article'
 import { config } from '../config'
 import { useTheme } from './ThemeProvider'
+import { HeroTerminal } from './HeroTerminal'
 
 const Recommended = lazy(() => import('./Recommended').then((m) => ({ default: m.Recommended })))
 const ProjectShowcase = lazy(() => import('./ProjectShowcase').then((m) => ({ default: m.ProjectShowcase })))
@@ -131,77 +132,95 @@ export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
           <div className='w-10 h-full blueprint-hatch border-x border-gray-950/6 dark:border-white/8' />
         </div>
 
-        {/* Hero Section (Spotlight + Masked Blueprint Dots, Staggered Entrance) */}
+        {/* Hero Section (Asymmetric Dual-Column: Left Copy + Right High-Contrast Terminal) */}
         <section className='relative overflow-hidden border-b border-gray-950/6 dark:border-white/8 hero-spotlight'>
           {/* Masked Dot Grid Background */}
           <div aria-hidden='true' className='pointer-events-none absolute inset-0 blueprint-dots-masked' />
 
-          <div className='relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 pt-16 pb-20 md:pt-24 md:pb-28 text-center'>
-            {/* Status & Role Pill */}
-            <div className='animate-hero-enter flex flex-wrap items-center justify-center gap-3 mb-8'>
-              <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 dark:bg-blue-500/12 border border-blue-200/80 dark:border-blue-400/25 shadow-2xs'>
-                <span className='relative flex h-2 w-2'>
-                  <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60' />
-                  <span className='relative inline-flex rounded-full h-2 w-2 bg-blue-600 dark:bg-blue-400' />
-                </span>
-                <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>WEIZWZ · FULL-STACK DEVELOPER</span>
+          <div className='relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-22 lg:py-26'>
+            {/* Corner Crosshair Anchors (+) */}
+            <span
+              aria-hidden='true'
+              className='hidden xl:block absolute top-3 left-3 font-mono text-xs leading-none text-gray-300 dark:text-slate-700 select-none'>
+              +
+            </span>
+            <span
+              aria-hidden='true'
+              className='hidden xl:block absolute top-3 right-3 font-mono text-xs leading-none text-gray-300 dark:text-slate-700 select-none'>
+              +
+            </span>
+
+            <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'>
+              {/* Left Column: Brand Headline & Actions */}
+              <div className='lg:col-span-6 text-left'>
+                <div className='animate-hero-enter flex flex-wrap items-center gap-2.5 mb-7'>
+                  <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/90 dark:bg-blue-500/12 border border-blue-200/80 dark:border-blue-400/25 shadow-2xs'>
+                    <span className='relative flex h-2 w-2'>
+                      <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60' />
+                      <span className='relative inline-flex rounded-full h-2 w-2 bg-blue-600 dark:bg-blue-400' />
+                    </span>
+                    <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>
+                      FULL-STACK DEVELOPER
+                    </span>
+                  </div>
+                  <span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-gray-900/70 border border-gray-950/8 dark:border-white/10 font-mono text-xs text-gray-600 dark:text-slate-300'>
+                    <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
+                    REACT / VUE / NODE
+                  </span>
+                </div>
+
+                <h1 className='animate-hero-enter hero-delay-1 text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold tracking-tighter leading-[1.06] text-balance'>
+                  <span className='block'>
+                    <span className='text-gray-950 dark:text-white'>WEIZWZ </span>
+                    <span className='text-gray-400 dark:text-slate-500'>CODING</span>
+                  </span>
+                  <span className='block mt-1'>
+                    <span className='text-gray-950 dark:text-white'>ENGAGE </span>
+                    <span className='bg-linear-to-r from-blue-600 via-sky-500 to-indigo-600 dark:from-blue-400 dark:via-sky-300 dark:to-indigo-400 text-transparent bg-clip-text animate-gradient-flow'>
+                      FUTURE
+                    </span>
+                  </span>
+                </h1>
+
+                <p className='animate-hero-enter hero-delay-2 mt-6 text-base sm:text-lg font-medium text-gray-600 dark:text-slate-300 max-w-lg leading-relaxed'>
+                  分享编码世界
+                  <span className='mx-2.5 text-blue-500/60 dark:text-blue-400/60'>/</span>
+                  <span className='text-gray-500 dark:text-slate-400'>拥抱现代科技生活</span>
+                </p>
+
+                <div className='animate-hero-enter hero-delay-3 mt-8 flex flex-wrap items-center gap-3'>
+                  <Button
+                    type='primary'
+                    size='large'
+                    onClick={() => scrollTo('about')}
+                    icon={<ArrowRightOutlined />}
+                    iconPlacement='end'
+                    className='font-medium shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/25 active:scale-[0.98] transition-all'>
+                    了解我
+                  </Button>
+                  <Button
+                    size='large'
+                    icon={<GithubOutlined />}
+                    href={config.social.github + '/weiz-home'}
+                    target='_blank'
+                    aria-label='GitHub'
+                    className='active:scale-[0.98] transition-transform'>
+                    GitHub
+                  </Button>
+                  <Button
+                    size='large'
+                    icon={<MailOutlined />}
+                    href={config.social.email}
+                    aria-label='Email'
+                    className='active:scale-[0.98] transition-transform'>
+                    Email
+                  </Button>
+                </div>
               </div>
-              <span className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-gray-900/70 border border-gray-950/8 dark:border-white/10 font-mono text-xs text-gray-600 dark:text-slate-300'>
-                <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
-                REACT / VUE / NODE
-              </span>
-            </div>
 
-            {/* Main Hero Headline */}
-            <h1 className='animate-hero-enter hero-delay-1 text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-tighter leading-[1.06] text-balance'>
-              <span className='block'>
-                <span className='text-gray-950 dark:text-white'>WEIZWZ </span>
-                <span className='text-gray-400 dark:text-slate-500'>CODING</span>
-              </span>
-              <span className='block mt-1.5'>
-                <span className='text-gray-950 dark:text-white'>ENGAGE </span>
-                <span className='bg-linear-to-r from-blue-600 via-sky-500 to-indigo-600 dark:from-blue-400 dark:via-sky-300 dark:to-indigo-400 text-transparent bg-clip-text animate-gradient-flow'>
-                  FUTURE
-                </span>
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className='animate-hero-enter hero-delay-2 mt-6 text-base sm:text-xl font-medium text-gray-600 dark:text-slate-300 max-w-xl mx-auto'>
-              分享编码世界
-              <span className='mx-2.5 text-blue-500/60 dark:text-blue-400/60'>/</span>
-              <span className='text-gray-500 dark:text-slate-400'>拥抱现代科技生活</span>
-            </p>
-
-            {/* CTA Action Group */}
-            <div className='animate-hero-enter hero-delay-3 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3'>
-              <Button
-                type='primary'
-                size='large'
-                onClick={() => scrollTo('about')}
-                icon={<ArrowRightOutlined />}
-                iconPlacement='end'
-                className='w-full sm:w-auto font-medium shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/25 active:scale-[0.98] transition-all'>
-                了解我
-              </Button>
-              <div className='flex items-center gap-2.5 w-full sm:w-auto justify-center'>
-                <Button
-                  size='large'
-                  icon={<GithubOutlined />}
-                  href={config.social.github + '/weiz-home'}
-                  target='_blank'
-                  aria-label='GitHub'
-                  className='flex-1 sm:flex-none active:scale-[0.98] transition-transform'>
-                  GitHub
-                </Button>
-                <Button
-                  size='large'
-                  icon={<MailOutlined />}
-                  href={config.social.email}
-                  aria-label='Email'
-                  className='flex-1 sm:flex-none active:scale-[0.98] transition-transform'>
-                  Email
-                </Button>
+              {/* Right Column: Interactive Dark Terminal Card */}
+              <div className='lg:col-span-6 animate-hero-enter hero-delay-2'>
+                <HeroTerminal />
               </div>
             </div>
           </div>

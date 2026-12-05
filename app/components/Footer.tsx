@@ -2,6 +2,16 @@ import { DesktopOutlined, MoonOutlined, SunOutlined } from '@ant-design/icons'
 import { config } from '../config'
 import { useTheme, type ThemeMode } from './ThemeProvider'
 
+const STACK_LINKS = [
+  { label: 'React Router', href: 'https://reactrouter.com/' },
+  { label: 'React 19', href: 'https://react.dev/' },
+  { label: 'Tailwind CSS v4', href: 'https://tailwindcss.com/' },
+  { label: 'Ant Design v6', href: 'https://ant.design/index-cn' },
+  { label: 'Iconify', href: 'https://iconify.design/' },
+  { label: 'GitHub', href: config.social.github },
+  { label: 'Vercel', href: 'https://vercel.com/' },
+]
+
 export function Footer() {
   const { themeMode, setThemeMode } = useTheme()
 
@@ -12,7 +22,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className='w-full bg-white dark:bg-gray-950 border-t border-gray-950/8 dark:border-white/10'>
+    <footer className='w-full bg-white dark:bg-gray-950 border-t border-gray-950/6 dark:border-white/8'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col gap-6'>
         <div className='flex flex-col sm:flex-row items-center justify-between gap-4'>
           <p className='text-sm text-gray-500 dark:text-slate-400 flex items-center gap-2'>
@@ -60,28 +70,24 @@ export function Footer() {
           </div>
         </div>
 
-        <div className='pt-6 border-t border-gray-950/6 dark:border-white/8 flex flex-wrap items-center justify-center sm:justify-start gap-2'>
-          <a target='_blank' rel='noreferrer' href='https://reactrouter.com/' title='React Router'>
-            <img alt='React Router' src='https://img.shields.io/badge/Frame-React Router-CA4245?logo=reactrouter&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href='https://react.dev/' title='React'>
-            <img alt='React' src='https://img.shields.io/badge/Language-React-61DAFB?logo=react&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href='https://tailwindcss.com/' title='Tailwind CSS 4'>
-            <img alt='Tailwind CSS' src='https://img.shields.io/badge/CSS-Tailwind CSS-16BCFF?logo=tailwindcss&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href='https://ant.design/index-cn' title='Ant Design'>
-            <img alt='Ant Design' src='https://img.shields.io/badge/UI-Ant Design-0170FE?logo=antdesign&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href='https://iconify.design/' title='iconify'>
-            <img alt='iconify' src='https://img.shields.io/badge/Icon API-iconify-1769AA?logo=iconify&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href={config.social.github} title='Github'>
-            <img alt='Github' src='https://img.shields.io/badge/Code-Github-432DD7?logo=github&logoColor=fff' />
-          </a>
-          <a target='_blank' rel='noreferrer' href='https://vercel.com/' title='Vercel'>
-            <img alt='Vercel' src='https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel&logoColor=fff' />
-          </a>
+        {/* Minimalist Tech Stack Links */}
+        <div className='pt-5 border-t border-gray-950/6 dark:border-white/8 flex flex-wrap items-center justify-center sm:justify-between gap-3'>
+          <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>
+            Built with
+          </span>
+          <div className='flex flex-wrap items-center justify-center gap-x-4 gap-y-2'>
+            {STACK_LINKS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target='_blank'
+                rel='noreferrer'
+                className='font-mono text-xs text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors'
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

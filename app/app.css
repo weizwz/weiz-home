@@ -139,10 +139,44 @@ html.dark body {
   animation: gradient-flow 8s ease-in-out infinite;
 }
 
+/* 推荐项目焦点舞台切换动效与进度条 */
+@keyframes showcase-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-showcase-enter {
+  animation: showcase-enter 0.38s var(--ease-out) both;
+}
+
+@keyframes progress-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-x {
+  transform-origin: left center;
+  animation: progress-x 5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter {
     animation-name: fade-only;
     animation-duration: 0.25s;
+  }
+  .animate-showcase-enter {
+    animation-name: fade-only;
+    animation-duration: 0.2s;
   }
   .animate-gradient-flow {
     animation: none;
@@ -191,5 +225,39 @@ html.dark body {
   }
   100% {
     transform: translateY(0);
+  }
+}
+
+/* 瀑布流上下边缘渐隐遮罩与悬停暂停 */
+.waterfall-track-up {
+  animation-name: scroll-up-half;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.waterfall-track-down {
+  animation-name: scroll-down-half;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.waterfall-pause-on-hover:hover .waterfall-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterfall-track {
+    animation: none !important;
   }
 }

@@ -1,6 +1,6 @@
+import { useMemo, useState } from 'react'
 import { Button } from 'antd'
-import { LeftOutlined, RightOutlined, ArrowRightOutlined } from '@ant-design/icons'
-import { useState, useEffect } from 'react'
+import { ArrowRightOutlined } from '@ant-design/icons'
 import type { Article } from '../types/article'
 import { Section } from './common/Section'
 import { Card } from './common/Card'
@@ -13,51 +13,23 @@ interface BlogArticlesProps {
 }
 
 export function BlogArticles({ title = '最新文章', subtitle = '分享最新的技术趋势、编程技巧和开发心得', articles = [] }: BlogArticlesProps) {
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [touchStart, setTouchStart] = useState(0)
-  const [touchEnd, setTouchEnd] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
+  const [activeCategory, setActiveCategory] = useState<string>('全部')
+  const [showAll, setShowAll] = useState(false)
 
-  const maxSlidePC = Math.max(0, articles.length - 3)
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>()
+    articles.forEach((a) => {
+      counts.set(a.category, (counts.get(a.category) ?? 0) + 1)
+    })
+    return [{ name: '全部', count: articles.length }, ...Array.from(counts.entries()).map(([name, count]) => ({ name, count }))]
+  }, [articles])
 
-  const nextSlide = () => {
-    const isMobile = window.innerWidth < 768
-    if (isMobile) {
-      setCurrentSlide((prev) => (prev === articles.length - 1 ? 0 : prev + 1))
-    } else {
-      setCurrentSlide((prev) => {
-        const next = prev + 3
-        return prev >= maxSlidePC ? 0 : Math.min(next, maxSlidePC)
-      })
-    }
-  }
+  const filteredArticles = useMemo(() => {
+    if (activeCategory === '全部') return articles
+    return articles.filter((a) => a.category === activeCategory)
+  }, [articles, activeCategory])
 
-  const prevSlide = () => {
-    const isMobile = window.innerWidth < 768
-    if (isMobile) {
-      setCurrentSlide((prev) => (prev === 0 ? articles.length - 1 : prev - 1))
-    } else {
-      setCurrentSlide((prev) => {
-        if (prev === 0) return maxSlidePC
-        return Math.max(0, prev - 3)
-      })
-    }
-  }
-
-  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.targetTouches[0].clientX)
-  const handleTouchMove = (e: React.TouchEvent) => setTouchEnd(e.targetTouches[0].clientX)
-  const handleTouchEnd = () => {
-    if (touchStart - touchEnd > 100) nextSlide()
-    if (touchStart - touchEnd < -100) prevSlide()
-  }
-
-  useEffect(() => {
-    if (isPaused) return
-    const interval = setInterval(() => {
-      nextSlide()
-    }, 6000)
-    return () => clearInterval(interval)
-  }, [currentSlide, articles.length, isPaused])
+  const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, 6)
 
   if (articles.length === 0) {
     return null
@@ -79,74 +51,79 @@ export function BlogArticles({ title = '最新文章', subtitle = '分享最新�
   return (
     <Section id='article' className='bg-white dark:bg-gray-950 relative overflow-hidden' maxWidth='max-w-7xl'>
       <div className='relative z-10'>
-        <div className='flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4'>
+        {/* Header + Category Filter Pills */}
+        <div className='flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6'>
           <div>
             <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>02 / Latest Articles</span>
             <h2 className='text-3xl md:text-4xl font-bold tracking-tight text-gray-950 dark:text-white mt-2'>{title}</h2>
             <p className='text-gray-600 dark:text-slate-400 mt-2'>{subtitle}</p>
           </div>
 
-          <div className='hidden md:flex items-center gap-2'>
-            <Button icon={<LeftOutlined />} onClick={prevSlide} aria-label='上一组文章' />
-            <Button icon={<RightOutlined />} onClick={nextSlide} aria-label='下一组文章' />
+          {/* Filter Tabs (tools.weizwz.com style with count badge) */}
+          <div className='flex flex-wrap items-center gap-2'>
+            {categories.map((cat) => {
+              const active = cat.name === activeCategory
+              return (
+                <button
+                  key={cat.name}
+                  type='button'
+                  onClick={() => {
+                    setActiveCategory(cat.name)
+                    setShowAll(false)
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
+                    active
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                      : 'bg-white dark:bg-gray-900/70 text-gray-600 dark:text-slate-300 border-gray-950/10 dark:border-white/10 hover:border-blue-500/40'
+                  }`}>
+                  <span>{cat.name}</span>
+                  <span
+                    className={`font-mono text-[11px] px-1.5 py-0.2 rounded-full ${
+                      active ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-slate-400'
+                    }`}>
+                    {cat.count}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        <div className='relative'>
-          <div className='overflow-hidden' onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
-            <div
-              className='flex transition-transform duration-500 ease-in-out [--slide-percentage:100%] md:[--slide-percentage:33.33333%]'
-              style={{
-                transform: `translateX(calc(-${currentSlide} * var(--slide-percentage)))`
-              }}>
-              {articles.map((article) => (
-                <div
-                  key={article.id}
-                  className='w-full md:w-1/3 shrink-0 md:px-2.5'
-                  onMouseEnter={() => setIsPaused(true)}
-                  onMouseLeave={() => setIsPaused(false)}>
-                  <Card className='h-full p-6 flex flex-col group relative overflow-hidden text-left'>
-                    {/* Header: Category and Icon */}
-                    <div className='flex justify-between items-center mb-5'>
-                      <span className={`px-2.5 py-0.5 rounded-md border text-xs font-medium ${getTagStyle(article.category)}`}>{article.category}</span>
-                      <MyIcon tag={article.styleName} customClass='w-8 h-8' />
-                    </div>
-
-                    {/* Body: Title & Description */}
-                    <div className='grow flex flex-col items-start mb-6'>
-                      <a
-                        href={article.link}
-                        target='_blank'
-                        rel='noreferrer'
-                        className='w-full text-lg font-semibold text-gray-950 dark:text-white mb-2.5 line-clamp-1 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
-                        {article.title}
-                      </a>
-                      <p className='text-gray-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 w-full'>{article.description}</p>
-                    </div>
-
-                    {/* Footer: Date & Read More */}
-                    <div className='mt-auto pt-4 border-t border-gray-950/6 dark:border-white/8 w-full flex justify-between items-center'>
-                      <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>{article.date}</span>
-                      <a
-                        href={article.link}
-                        target='_blank'
-                        rel='noreferrer'
-                        className='inline-flex items-center text-gray-900 dark:text-slate-200 font-medium text-xs group/link hover:text-blue-600 dark:hover:text-blue-400 transition-colors'>
-                        阅读文章
-                        <ArrowRightOutlined className='ml-1.5 text-[10px] transform group-hover/link:translate-x-0.5 transition-transform' />
-                      </a>
-                    </div>
-                  </Card>
+        {/* 3-Column Engineering Index Grid */}
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
+          {visibleArticles.map((article) => (
+            <a key={article.id} href={article.link} target='_blank' rel='noreferrer' className='block group h-full'>
+              <Card className='h-full p-6 flex flex-col text-left'>
+                <div className='flex justify-between items-center mb-5'>
+                  <span className={`px-2.5 py-0.5 rounded-md border text-xs font-medium ${getTagStyle(article.category)}`}>{article.category}</span>
+                  <MyIcon tag={article.styleName} customClass='w-8 h-8' />
                 </div>
-              ))}
-            </div>
-          </div>
 
-          <div className='flex md:hidden justify-center mt-6 gap-2'>
-            <Button icon={<LeftOutlined />} onClick={prevSlide} aria-label='上一组文章' />
-            <Button icon={<RightOutlined />} onClick={nextSlide} aria-label='下一组文章' />
-          </div>
+                <div className='grow flex flex-col items-start mb-6'>
+                  <h3 className='w-full text-lg font-semibold text-gray-950 dark:text-white mb-2.5 line-clamp-1 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
+                    {article.title}
+                  </h3>
+                  <p className='text-gray-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 w-full'>{article.description}</p>
+                </div>
+
+                <div className='mt-auto pt-4 border-t border-gray-950/6 dark:border-white/8 w-full flex justify-between items-center'>
+                  <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>{article.date}</span>
+                  <span className='inline-flex items-center text-gray-900 dark:text-slate-200 font-medium text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
+                    阅读文章
+                    <ArrowRightOutlined className='ml-1.5 text-[10px] transform group-hover:translate-x-0.5 transition-transform' />
+                  </span>
+                </div>
+              </Card>
+            </a>
+          ))}
         </div>
+
+        {/* Expand / Collapse Toggle */}
+        {filteredArticles.length > 6 && (
+          <div className='mt-8 flex justify-center'>
+            <Button onClick={() => setShowAll((prev) => !prev)}>{showAll ? '收起部分文章' : `查看全部 ${filteredArticles.length} 篇文章`}</Button>
+          </div>
+        )}
       </div>
     </Section>
   )

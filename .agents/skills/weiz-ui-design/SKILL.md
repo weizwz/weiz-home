@@ -13,7 +13,7 @@ description: >-
 ## 适用场景
 
 - 新增首页展示区块（Section）或独立页面
-- 修改或扩展卡片、预览框、导航栏、页脚等组件
+- 修改或扩展轮播舞台、瀑布流展示、预览弹窗、终端卡片、导航栏、页脚等组件
 - 调整 Light / Dark 双主题样式或 Ant Design Token
 
 ## 执行步骤
@@ -35,10 +35,11 @@ description: >-
   - 边框：`border-gray-950/8 dark:border-white/10`（分割线）或 `border-gray-950/10 dark:border-white/10`（卡片）
   - 主文本：`text-gray-950 dark:text-white`
   - 次文本：`text-gray-600 dark:text-slate-400`
+- 高对比代码终端/指标卡片可固定采用 `bg-[#0b1120] border-white/10`，在双主题下保持统一的开发者终端质感。
 - 如需在组件内读取当前主题状态，从 `app/components/ThemeProvider.tsx` 引入 `useTheme()`。
 - 交互控件（按钮、抽屉、头像等）使用 `antd` 组件，不要硬编码覆盖 `ThemeProvider` 的暗色算法配色。
 
-### 3. 保持工程蓝图排版节奏
+### 3. 动效、交互与工程蓝图节奏
 
 - 每个新区块标题上方添加等宽编号导语（例如 `04 / Open Source`）：
   ```tsx
@@ -47,7 +48,10 @@ description: >-
   </span>
   ```
 - 区块与 Hero 内部避免堆砌多余分割线，优先通过留白与背景氛围层（如 `.hero-spotlight`、`.blueprint-dots-masked`）建立层次；顶部 Hero 背景在顶部边缘应保持透明，确保与吸顶导航栏自然衔接。
-- 新增入场或微交互动效时，使用 `var(--ease-out)` 且仅驱动 `transform` / `opacity`，并附带 `prefers-reduced-motion` 降级。
+- 新增入场或微交互动效时，使用 `var(--ease-out)`（`cubic-bezier(0.23, 1, 0.32, 1)`）且仅驱动 `transform` / `opacity`，并附带 `prefers-reduced-motion` 降级：
+  - 轮播/舞台切换使用 `.animate-showcase-enter` 与 `.animate-progress-x`（配合 `onAnimationEnd` 驱动切换）。
+  - 纵向瀑布流使用 `.mask-fade-y` 渐隐边缘，使用 `.waterfall-track-up` / `.waterfall-track-down` 配合内联 `animationDuration`，确保 `.waterfall-pause-on-hover:hover .waterfall-track` 暂停生效。
+  - 预览弹窗优先采用点击触发 + `450ms` 平滑缩放动画（支持点击遮罩、`×` 与 `Esc` 关闭），避免悬停直接自动弹窗打断浏览。
 - 避免使用大圆角重阴影（`rounded-3xl shadow-xl`）和模糊大色块（`blur-2xl`）。
 
 ### 4. 验证清单
@@ -56,4 +60,4 @@ description: >-
 
 1. 类型检查：`pnpm run typecheck`
 2. 生产构建：`pnpm run build`
-3. 确认浅色模式与深色模式（点击顶栏或页脚主题切换器）下文字对比度、边框线条、Ant Design 控件均正常显示且无水合报错。
+3. 确认浅色模式与深色模式（点击顶栏或页脚主题切换器）下文字对比度、边框线条、动效悬停暂停、弹窗关闭及 Ant Design 控件均正常显示且无水合报错。

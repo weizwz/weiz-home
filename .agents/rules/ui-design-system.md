@@ -20,6 +20,7 @@ trigger: always_on
 
 - **画布背景**：浅色 `bg-white` / `bg-gray-50/60`，深色 `dark:bg-gray-950`
 - **抬升表面**：浅色 `bg-white`，深色 `dark:bg-gray-900/75`
+- **高对比代码/指标卡片**：Hero 终端（`HeroTerminal.tsx`）与 About 指标卡采用固定深色 `#0b1120` + `border-white/10`，形成浅色画布中的视觉锚点
 - **1px 细实线边框**：
   - 结构分割线：`border-gray-950/8 dark:border-white/10`
   - 卡片描边：`border-gray-950/10 dark:border-white/10`
@@ -36,10 +37,13 @@ trigger: always_on
   - `.hero-spotlight`：Hero 聚光氛围层，聚光中心置于 `50% 44%`，顶部边缘完全淡出为透明以与吸顶导航栏（`bg-white/90 dark:bg-gray-950/90`）无缝衔接。
   - `.blueprint-dots-masked`：带径向渐隐遮罩的点阵纹理，中心清晰、边缘自然消融。
   - `.blueprint-dots` / `.blueprint-hatch`：点阵与斜线纹理（`.blueprint-hatch` 用于全页外侧竖轨，`.blueprint-dots` 用于局部容器衬底）。
+  - `.mask-fade-y`：纵向滚动瀑布流的上下边缘渐隐遮罩。
 - **动效规范**：
   - 统一使用 `var(--ease-out)`（`cubic-bezier(0.23, 1, 0.32, 1)`），仅动画 `transform` 和 `opacity`（GPU compositor）。
-  - 首屏使用 `.animate-hero-enter` 错峰入场，所有自定义动画必须包含 `@media (prefers-reduced-motion: reduce)` 降级。
-- **克制装饰**：禁止使用 `blur-2xl` 彩色模糊光晕块（Blob）或在单个 Hero 内堆砌多条横竖分割线。
+  - 首屏使用 `.animate-hero-enter` 错峰入场，焦点舞台使用 `.animate-showcase-enter` 与 `.animate-progress-x`。
+  - 瀑布流（`.waterfall-track`）禁止通过内联 `style={{ animation: ... }}` 简写定义动画，须使用 `.waterfall-track-up` / `.waterfall-track-down` 配合内联 `animationDuration`，以免覆盖 `.waterfall-pause-on-hover:hover .waterfall-track` 的暂停状态。
+  - 所有自定义动画必须包含 `@media (prefers-reduced-motion: reduce)` 降级。
+- **克制装饰**：禁止使用 `blur-2xl` 彩色模糊光晕块（Blob）或在单个 Hero 内堆砌多条横竖分割线；悬停卡片仅浮现轻量操作按钮（如「查看大图」），避免悬停直接自动弹出遮罩弹窗。
 
 ## 4. 组件与排版规范
 
