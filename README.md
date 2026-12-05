@@ -8,17 +8,12 @@
 
 ## 界面风格与交互特性
 
-融合 **Tailwind CSS 官网** 的工程蓝图网格与 **知了工具箱** 的极简开发者工作台美学：
+基于 **Tailwind CSS 官网** 工程蓝图网格（Editorial Blueprint）的极简开发者工作台美学：
 
-- **蓝图斜线轨道与氛围焦点**：`xl` 以上宽屏在 `max-w-7xl` 主内容区两侧保留 `w-10` `.blueprint-hatch` 竖向斜线轨道；Hero 采用 `.hero-spotlight` 无缝聚光层、`.blueprint-dots-masked` 渐隐点阵底纹与十字准星（`+`）装饰，右侧配有固定深色交互式代码终端卡片（`profile.ts` / `stack.json` / `links.sh`）。
-- **动静交替的内容区块**：
-  - `01 / Featured Projects`（推荐项目）：顶部 `01~07` Tab 切换轨配合 `5s` 线性进度条与自动焦点舞台轮播（支持悬停暂停、手动暂停与键盘方向键切换）。
-  - `02 / Cover Generator`（ThisCover）：3 列错向垂直滚动封面瀑布流，支持上下边缘渐隐（`.mask-fade-y`）、悬停暂停浮现「查看大图」按钮，点击以 `450ms` 平滑过渡弹出高清预览弹窗。
-  - `03 / Knowledge & Notes`（唯知笔记）：内置可交互的响应式视口标尺（`Desktop 1280px` / `md 768px` / `sm 375px`）。
-  - `04 / Articles & Notes`（技术文章）：3 列工程索引网格，支持分类筛选与数量徽章、展开/收起控制。
-  - `05 / About & Contact`（关于我）：非对称 Bento 布局，搭配高对比度暗色指标卡片（`// developer.metrics`）。
-- **原生双主题支持**：支持 `System / Light / Dark` 三态切换（首屏内联脚本消除闪烁），Tailwind CSS v4 `@custom-variant dark` 与 Ant Design v6 `ConfigProvider` 算法同步联动。
-- **Compositor 级克制动效**：基于 `--ease-out`（`cubic-bezier(0.23, 1, 0.32, 1)`）仅驱动 `transform` 与 `opacity`，并完整提供 `prefers-reduced-motion` 降级。
+- **工程蓝图风格**：外侧斜线轨道、1px 细线网格、点阵底纹与深色代码终端，呈现克制且富有秩序感的开发者视觉体验。
+- **中英文双语**：内置完整的中英文切换支持，适配多语言浏览。
+- **明暗双主题**：支持跟随系统 / 明亮 / 黑夜模式无缝切换，Tailwind CSS v4 与 Ant Design v6 主题同步联动。
+- **克制流畅动效**：涵盖错峰入场、项目焦点轮播、封面瀑布流与响应式视口标尺等交互，并支持 `prefers-reduced-motion` 降级。
 
 ## 技术栈
 
