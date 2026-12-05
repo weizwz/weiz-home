@@ -1,44 +1,60 @@
 # weiz-home
 
-简洁优雅的个人主页展示 home page
+简洁优雅、具备工程蓝图（Editorial Blueprint）美感的个人主页展示 `home page`。
 
 ![](https://p.weizwz.com/weizwz_home_fa1de45a5b1594a1.webp)
 
-## 技术
+## 界面风格
 
-使用 `create-react-router` 初始化，react19 + react-router7 + vite6 + tailwindcss4 + ts + antd5
+融合 **Tailwind CSS 官网** 的工程蓝图网格与 **知了工具箱** 的极简开发者工作台美学：
 
-本项目 80%代码由 Kiro 完成，拥抱 AI，畅享科技
+- **蓝图斜线轨道与氛围焦点**：`xl` 以上宽屏在 `max-w-7xl` 主内容区两侧保留 `w-10` `.blueprint-hatch` 竖向斜线轨道；Hero 采用 `.hero-spotlight` 无缝聚光层与 `.blueprint-dots-masked` 渐隐点阵底纹
+- **Compositor 级克制动效**：基于 `--ease-out` 的首屏错峰入场（`.animate-hero-enter`）与关键词微流光，并支持 `prefers-reduced-motion` 降级
+- **双层嵌套画框**：外层微边框内衬 + 内层圆角卡片/浏览器预览框，去除厚重阴影与模糊色块
+- **原生双主题支持**：支持 `System / Light / Dark` 三态切换（无闪烁首屏初始化），Tailwind CSS v4 `@custom-variant dark` 与 Ant Design `ConfigProvider` 算法同步联动
+- **等宽技术锚点**：使用等宽字体呈现路径标识（`/ home`）、区块编号（`01 / Featured Projects`）与技术栈标签
+
+## 技术栈
+
+- React 19 + React Router 8 + Vite 8 + TypeScript
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- Ant Design v6 (`ConfigProvider` 动态明暗主题 + `@ant-design/icons`)
+- `@iconify/react`（文章卡片图标）
 
 ## 执行
 
-安装 `pnpm i`
+```bash
+# 安装依赖
+pnpm i
 
-运行 `pnpm run dev`
+# 本地开发
+pnpm run dev
 
-打包 `pnpm run build`
+# 类型检查
+pnpm run typecheck
+
+# 生产构建
+pnpm run build
+```
 
 ## 部署
 
-部署到 cloudflare pages
+部署到 Cloudflare Pages 或 Vercel：
 
-登录 `npx wrangler login`
+```bash
+# 登录 Cloudflare
+npx wrangler login
 
-部署 `pnpm run deploy`
+# 部署
+pnpm run deploy
+```
 
-_使用 pnpm start 启动时，ant 按钮样式会丢失，但构建无问题。本地启动，使用 pnpm dev 即可_
+_本地开发推荐使用 `pnpm run dev`。_
 
-## 其他
+## 其他说明
 
-带壳截图工具： https://mockuphone.com/
-
-iconify图标api：https://iconify.design/docs/icon-components/react/
-
-文章卡片图标：使用 `@iconify/react` 构建，详见 `app/utils/Icon.ts` 和 `app/components/common/Icon.tsx`
-
-文章订阅接口：https://note.weizwz.com/feed.xml 。需要替换成自己的接口，参考此接口返回内容，包含文章 标题、日期、摘要、类型等标签  
-
-文章接口解析：见 `app/routes/home.tsx` 的 `parseRSS` 方法，生成 `styleName` 属性供界面使用 `<MyIcon tag={article.styleName} customClass='w-10 h-10' />`
-
-
-部署：使用 Vercel，免费方便，域名自费（腾讯阿里买都可以），使用的 cloudflare 解析
+- 带壳截图工具：https://mockuphone.com/
+- Iconify 图标 API：https://iconify.design/docs/icon-components/react/
+- 文章卡片图标：使用 `@iconify/react` 构建，详见 `app/utils/Icon.ts` 与 `app/components/common/Icon.tsx`
+- 文章订阅接口：`https://note.weizwz.com/feed.xml`，解析逻辑见 `app/routes/home.tsx` 的 `parseRSS` 方法
+- 设计规范与工作流：见 `.agents/rules/ui-design-system.md` 与 `.agents/skills/weiz-ui-design/SKILL.md`

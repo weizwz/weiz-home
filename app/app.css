@@ -1,15 +1,152 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --icon-color: theme('colors.neutral.900');
+  --icon-color: #171717;
+  --pattern-fg: rgba(3, 7, 18, 0.065);
+  --grid-line: rgba(3, 7, 18, 0.08);
+  --surface-canvas: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f8fafc;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-/* 自定义样式 */
-.gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.dark {
+  --icon-color: #f5f5f5;
+  --pattern-fg: rgba(255, 255, 255, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.1);
+  --surface-canvas: #030712;
+  --surface-elevated: #0b1120;
+  --surface-subtle: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: #030712;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark html,
+.dark body,
+html.dark,
+html.dark body {
+  background-color: var(--surface-canvas);
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+/* Hero 聚光氛围层：顶部与纯白/深色导航栏无缝衔接，聚光中心聚焦于主标题 */
+.hero-spotlight {
+  background: radial-gradient(
+    65% 60% at 50% 44%,
+    rgba(43, 127, 255, 0.09) 0%,
+    rgba(99, 102, 241, 0.04) 45%,
+    transparent 80%
+  );
+}
+
+.dark .hero-spotlight {
+  background: radial-gradient(
+    65% 60% at 50% 44%,
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(99, 102, 241, 0.05) 45%,
+    transparent 80%
+  );
+}
+
+/* 工程蓝图纹理：45度斜线轨道纹 */
+.blueprint-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+/* 工程蓝图纹理：点阵网格 */
+.blueprint-dots {
+  background-image: radial-gradient(var(--pattern-fg) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+/* 带径向遮罩的点阵网格：中心清晰、边缘柔和消融 */
+.blueprint-dots-masked {
+  background-image: radial-gradient(var(--pattern-fg) 1.25px, transparent 0);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 30%, transparent 100%);
+}
+
+/* 首屏入场动效（GPU compositor only: transform + opacity） */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.55s var(--ease-out) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 60ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 130ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 200ms;
+}
+
+@keyframes gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter {
+    animation-name: fade-only;
+    animation-duration: 0.25s;
+  }
+  .animate-gradient-flow {
+    animation: none;
+  }
 }
 
 /* 自定义文章图标、背景 */
@@ -38,158 +175,11 @@
   max-width: 120rem;
 }
 
-/* 动画效果 */
-@keyframes float-simple {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.float-animation {
-  animation: float-simple 3s ease-in-out infinite;
-}
-
-/* 卡片悬停效果 */
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(98, 116, 140, 0.2);
-}
-
-/* 渐变背景 */
-.gradient-bg {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-/* 毛玻璃效果 */
-.glass-effect {
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* 浮动动画 */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
-  33% {
-    transform: translateY(-10px) rotate(5deg);
-  }
-
-  66% {
-    transform: translateY(5px) rotate(-3deg);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* 卡通背景动画 */
-@keyframes gentle-float {
-  0%,
-  100% {
-    transform: translateY(0px) translateX(0px);
-  }
-
-  25% {
-    transform: translateY(-8px) translateX(4px);
-  }
-
-  50% {
-    transform: translateY(-4px) translateX(-2px);
-  }
-
-  75% {
-    transform: translateY(-12px) translateX(6px);
-  }
-}
-
-@keyframes rotate-gentle {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  50% {
-    transform: rotate(180deg);
-  }
-}
-
-@keyframes scale-breath {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-/* 自然元素动画 */
-.animate-gentle-float {
-  animation: gentle-float 8s ease-in-out infinite;
-}
-
-.animate-rotate-gentle {
-  animation: rotate-gentle 12s linear infinite;
-}
-
-.animate-scale-breath {
-  animation: scale-breath 4s ease-in-out infinite;
-}
-
-html,
-body {
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
-}
-/* Vertical Scroll Animation */
-@keyframes scroll-up {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes scroll-down {
-  0% {
-    transform: translateY(-100%);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.animate-scroll-up {
-  animation: scroll-up 56s linear infinite;
-}
-
-.animate-scroll-down {
-  animation: scroll-down 64s linear infinite;
-}
+/* 瀑布流无缝垂直滚动动画 */
 @keyframes scroll-up-half {
   0% {
     transform: translateY(0);
   }
-
   100% {
     transform: translateY(-50%);
   }
@@ -199,7 +189,6 @@ body {
   0% {
     transform: translateY(-50%);
   }
-
   100% {
     transform: translateY(0);
   }

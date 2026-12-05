@@ -18,20 +18,15 @@ export function BlogArticles({ title = '最新文章', subtitle = '分享最新�
   const [touchEnd, setTouchEnd] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
-  // 计算PC端的最大滑动位置
   const maxSlidePC = Math.max(0, articles.length - 3)
 
   const nextSlide = () => {
     const isMobile = window.innerWidth < 768
     if (isMobile) {
-      // 移动端：一次滚动一个模块
       setCurrentSlide((prev) => (prev === articles.length - 1 ? 0 : prev + 1))
     } else {
-      // PC端：一次滚动三个模块，但不超过最大位置
       setCurrentSlide((prev) => {
         const next = prev + 3
-        // 如果下一个位置超过了最大位置，就直接跳到最大位置
-        // 如果已经在最大位置，就回到起点
         return prev >= maxSlidePC ? 0 : Math.min(next, maxSlidePC)
       })
     }
@@ -40,177 +35,118 @@ export function BlogArticles({ title = '最新文章', subtitle = '分享最新�
   const prevSlide = () => {
     const isMobile = window.innerWidth < 768
     if (isMobile) {
-      // 移动端：一次滚动一个模块
       setCurrentSlide((prev) => (prev === 0 ? articles.length - 1 : prev - 1))
     } else {
-      // PC端：一次滚动三个模块
       setCurrentSlide((prev) => {
-        // 如果当前是第一页，就跳到最后一页
-        if (prev === 0) {
-          return maxSlidePC
-        }
-        // 否则向前滚动三个位置，但不小于0
+        if (prev === 0) return maxSlidePC
         return Math.max(0, prev - 3)
       })
     }
   }
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX)
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX)
-  }
-
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.targetTouches[0].clientX)
+  const handleTouchMove = (e: React.TouchEvent) => setTouchEnd(e.targetTouches[0].clientX)
   const handleTouchEnd = () => {
-    if (touchStart - touchEnd > 100) {
-      // 向左滑动
-      nextSlide()
-    }
-
-    if (touchStart - touchEnd < -100) {
-      // 向右滑动
-      prevSlide()
-    }
+    if (touchStart - touchEnd > 100) nextSlide()
+    if (touchStart - touchEnd < -100) prevSlide()
   }
 
-  // 自动轮播
   useEffect(() => {
-    // 如果轮播被暂停，则不启动定时器
     if (isPaused) return
-
     const interval = setInterval(() => {
       nextSlide()
-    }, 6000) // 文章轮播稍慢一些
-
+    }, 6000)
     return () => clearInterval(interval)
   }, [currentSlide, articles.length, isPaused])
 
-  // 如果没有文章数据，不渲染组件
   if (articles.length === 0) {
     return null
   }
 
-  // 获取标签样式
   const getTagStyle = (category: string) => {
     switch (category) {
       case '资源':
-        return 'bg-emerald-100 text-emerald-600'
+        return 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/20'
       case '技术':
-        return 'bg-blue-100 text-blue-600'
+        return 'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-500/20'
       case '博客':
-        return 'bg-purple-100 text-purple-600'
+        return 'bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-200/70 dark:border-purple-500/20'
       default:
-        return 'bg-gray-100 text-gray-600'
+        return 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-slate-300 border-gray-200/70 dark:border-white/10'
     }
   }
 
   return (
-    <Section id='article' className='bg-white relative overflow-hidden' maxWidth='max-w-7xl'>
+    <Section id='article' className='bg-white dark:bg-gray-950 relative overflow-hidden' maxWidth='max-w-7xl'>
       <div className='relative z-10'>
-        {/* Header Section: Title/Subtitle Left, Buttons Right */}
-        <div className='flex flex-col md:flex-row md:items-end justify-between mb-12 px-4'>
-          <div className='text-center md:text-left mb-6 md:mb-0'>
-            <h2 className='text-4xl font-bold mb-4'>{title}</h2>
-            <p className='text-gray-500'>{subtitle}</p>
+        <div className='flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4'>
+          <div>
+            <span className='font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400'>02 / Latest Articles</span>
+            <h2 className='text-3xl md:text-4xl font-bold tracking-tight text-gray-950 dark:text-white mt-2'>{title}</h2>
+            <p className='text-gray-600 dark:text-slate-400 mt-2'>{subtitle}</p>
           </div>
 
-          {/* Navigation Buttons (Desktop) */}
-          <div className='hidden md:flex space-x-4'>
-            <Button
-              icon={<LeftOutlined />}
-              shape='circle'
-              onClick={prevSlide}
-              className='flex items-center justify-center border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 hover:border-gray-300 transition-all w-10 h-10'
-              aria-label='Previous slide'
-            />
-            <Button
-              icon={<RightOutlined />}
-              shape='circle'
-              onClick={nextSlide}
-              className='flex items-center justify-center border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 hover:border-gray-300 transition-all w-10 h-10'
-              aria-label='Next slide'
-            />
+          <div className='hidden md:flex items-center gap-2'>
+            <Button icon={<LeftOutlined />} onClick={prevSlide} aria-label='上一组文章' />
+            <Button icon={<RightOutlined />} onClick={nextSlide} aria-label='下一组文章' />
           </div>
         </div>
 
-        {false ? (
-          <div className='flex justify-center items-center py-20'>
-            <div className='animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500'></div>
-          </div>
-        ) : (
-          <div className='relative'>
-            <div className='overflow-hidden pb-10' onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
-              <div
-                className='flex transition-transform duration-500 ease-in-out [--slide-percentage:100%] md:[--slide-percentage:33.33333%]'
-                style={{
-                  transform: `translateX(calc(-${currentSlide} * var(--slide-percentage)))`
-                }}>
-                {articles.map((article) => (
-                  <div
-                    key={article.id}
-                    className={`w-full md:w-1/3 flex-shrink-0 md:px-4`}
-                    onMouseEnter={() => setIsPaused(true)}
-                    onMouseLeave={() => setIsPaused(false)}>
-                    <Card className='h-full p-8 flex flex-col group relative overflow-hidden text-left'>
-                      {/* Header: Category and Icon */}
-                      <div className='flex justify-between items-center mb-6'>
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold tracking-wide ${getTagStyle(article.category)}`}>
-                          {article.category}
-                        </span>
-                        <MyIcon tag={article.styleName} customClass='w-10 h-10' />
-                      </div>
+        <div className='relative'>
+          <div className='overflow-hidden' onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
+            <div
+              className='flex transition-transform duration-500 ease-in-out [--slide-percentage:100%] md:[--slide-percentage:33.33333%]'
+              style={{
+                transform: `translateX(calc(-${currentSlide} * var(--slide-percentage)))`
+              }}>
+              {articles.map((article) => (
+                <div
+                  key={article.id}
+                  className='w-full md:w-1/3 shrink-0 md:px-2.5'
+                  onMouseEnter={() => setIsPaused(true)}
+                  onMouseLeave={() => setIsPaused(false)}>
+                  <Card className='h-full p-6 flex flex-col group relative overflow-hidden text-left'>
+                    {/* Header: Category and Icon */}
+                    <div className='flex justify-between items-center mb-5'>
+                      <span className={`px-2.5 py-0.5 rounded-md border text-xs font-medium ${getTagStyle(article.category)}`}>{article.category}</span>
+                      <MyIcon tag={article.styleName} customClass='w-8 h-8' />
+                    </div>
 
-                      {/* Body: Date, Title, Description */}
-                      <div className='flex-grow flex flex-col items-start mb-6'>
-                        <a
-                          href={article.link}
-                          target='_blank'
-                          className='w-full text-xl font-bold text-gray-900 mb-3 line-clamp-1 leading-tight group-hover:text-blue-500 transition-colors'>
-                          {article.title}
-                        </a>
-                        <p className='text-gray-500 text-sm leading-relaxed line-clamp-3 w-full'>{article.description}</p>
-                      </div>
+                    {/* Body: Title & Description */}
+                    <div className='grow flex flex-col items-start mb-6'>
+                      <a
+                        href={article.link}
+                        target='_blank'
+                        rel='noreferrer'
+                        className='w-full text-lg font-semibold text-gray-950 dark:text-white mb-2.5 line-clamp-1 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
+                        {article.title}
+                      </a>
+                      <p className='text-gray-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 w-full'>{article.description}</p>
+                    </div>
 
-                      {/* Footer: Read More Link */}
-                      <div className='mt-auto pt-4 border-t border-gray-50 w-full flex justify-between items-center'>
-                        <div className='text-xs font-bold text-gray-400 uppercase tracking-wider'>{article.date}</div>
-                        <a
-                          href={article.link}
-                          target='_blank'
-                          className='inline-flex items-center text-gray-900 font-semibold text-sm group/link hover:text-blue-500 transition-colors'>
-                          阅读文章
-                          <ArrowRightOutlined className='ml-2 w-4 h-4 transform group-hover/link:translate-x-1 transition-transform' />
-                        </a>
-                      </div>
-                    </Card>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Mobile Navigation Buttons (Bottom) */}
-            <div className='flex md:hidden justify-center mt-4'>
-              <div className='flex space-x-4'>
-                <Button
-                  icon={<LeftOutlined />}
-                  shape='circle'
-                  onClick={prevSlide}
-                  className='flex items-center justify-center border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 hover:border-gray-300 transition-all'
-                  aria-label='Previous slide'
-                />
-                <Button
-                  icon={<RightOutlined />}
-                  shape='circle'
-                  onClick={nextSlide}
-                  className='flex items-center justify-center border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 hover:border-gray-300 transition-all'
-                  aria-label='Next slide'
-                />
-              </div>
+                    {/* Footer: Date & Read More */}
+                    <div className='mt-auto pt-4 border-t border-gray-950/6 dark:border-white/8 w-full flex justify-between items-center'>
+                      <span className='font-mono text-xs text-gray-400 dark:text-slate-500'>{article.date}</span>
+                      <a
+                        href={article.link}
+                        target='_blank'
+                        rel='noreferrer'
+                        className='inline-flex items-center text-gray-900 dark:text-slate-200 font-medium text-xs group/link hover:text-blue-600 dark:hover:text-blue-400 transition-colors'>
+                        阅读文章
+                        <ArrowRightOutlined className='ml-1.5 text-[10px] transform group-hover/link:translate-x-0.5 transition-transform' />
+                      </a>
+                    </div>
+                  </Card>
+                </div>
+              ))}
             </div>
           </div>
-        )}
+
+          <div className='flex md:hidden justify-center mt-6 gap-2'>
+            <Button icon={<LeftOutlined />} onClick={prevSlide} aria-label='上一组文章' />
+            <Button icon={<RightOutlined />} onClick={nextSlide} aria-label='下一组文章' />
+          </div>
+        </div>
       </div>
     </Section>
   )

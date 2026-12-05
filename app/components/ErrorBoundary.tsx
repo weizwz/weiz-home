@@ -24,13 +24,13 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <ConfigProvider theme={config.theme}>
-      <main className='min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center px-4'>
+      <main className='min-h-screen bg-linear-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center px-4'>
         <div className='max-w-4xl w-full text-center'>
           <div className='flex w-full items-center justify-center'>
             <div className='flex flex-col items-center md:flex-row md:gap-16'>
               {/* 图标 */}
               <div className='animate-bounce-slow relative'>
-                <span className='icon icon-plane h-64! w-64! bg-gradient-to-br! from-blue-500 to-purple-500'></span>
+                <span className='icon icon-plane h-64! w-64! bg-linear-to-br! from-blue-500 to-purple-500'></span>
               </div>
 
               {/* 404 文本 */}

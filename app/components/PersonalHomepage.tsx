@@ -1,310 +1,227 @@
-import { useState, useRef, useEffect, Suspense, lazy } from "react";
-import { Avatar, Button, Drawer, Spin } from "antd";
-import {
-  GithubOutlined,
-  MailOutlined,
-  MenuOutlined,
-  ReadOutlined,
-  CloseOutlined,
-} from "@ant-design/icons";
+import { useState, Suspense, lazy } from 'react'
+import { Avatar, Button, Drawer, Spin } from 'antd'
+import { GithubOutlined, MailOutlined, MenuOutlined, ReadOutlined, CloseOutlined, SunOutlined, MoonOutlined, ArrowRightOutlined } from '@ant-design/icons'
+import type { Article } from '../types/article'
+import { config } from '../config'
+import { useTheme } from './ThemeProvider'
 
-// Lazy load components
-const Recommended = lazy(() => import("./Recommended").then(module => ({ default: module.Recommended })));
-const BlogArticles = lazy(() => import("./BlogArticles").then(module => ({ default: module.BlogArticles })));
-const NoteShowcase = lazy(() => import("./NoteShowcase").then(module => ({ default: module.NoteShowcase })));
-const About = lazy(() => import("./About").then(module => ({ default: module.About })));
-const ProjectShowcase = lazy(() => import("./ProjectShowcase").then(module => ({ default: module.ProjectShowcase })));
-const Footer = lazy(() => import("./Footer").then(module => ({ default: module.Footer })));
-import type { Article } from "../types/article";
-import { config } from "../config";
+const Recommended = lazy(() => import('./Recommended').then((m) => ({ default: m.Recommended })))
+const ProjectShowcase = lazy(() => import('./ProjectShowcase').then((m) => ({ default: m.ProjectShowcase })))
+const NoteShowcase = lazy(() => import('./NoteShowcase').then((m) => ({ default: m.NoteShowcase })))
+const BlogArticles = lazy(() => import('./BlogArticles').then((m) => ({ default: m.BlogArticles })))
+const About = lazy(() => import('./About').then((m) => ({ default: m.About })))
+const Footer = lazy(() => import('./Footer').then((m) => ({ default: m.Footer })))
 
 interface PersonalHomepageProps {
-  articles?: Article[];
+  articles?: Article[]
 }
 
 export function PersonalHomepage({ articles = [] }: PersonalHomepageProps) {
-  // 导航项数据
   const navItems = [
-    { title: "推荐", id: "recommend" },
-    { title: "文章", id: "article" },
-    { title: "关于", id: "about" },
-  ];
+    { title: '推荐', id: 'recommend' },
+    { title: '文章', id: 'article' },
+    { title: '关于', id: 'about' }
+  ]
 
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const navRef = useRef<HTMLDivElement>(null);
-  const [indicatorStyle, setIndicatorStyle] = useState({
-    width: 0,
-    left: 0,
-    opacity: 0,
-  });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { resolvedTheme, toggleTheme } = useTheme()
 
-  // 移动端菜单状态
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
-  // 处理鼠标进入导航项
-
-  // 处理鼠标进入导航项
-  const handleMouseEnter = (index: number) => {
-    setActiveIndex(index);
-  };
-
-  // 处理鼠标离开导航区域
-  const handleMouseLeave = () => {
-    setActiveIndex(null);
-  };
-
-  // 更新指示器样式
-  useEffect(() => {
-    if (activeIndex !== null && navRef.current) {
-      const elements = navRef.current.querySelectorAll(".nav-item");
-      if (elements[activeIndex]) {
-        const item = elements[activeIndex];
-        const rect = item.getBoundingClientRect();
-        const navRect = navRef.current.getBoundingClientRect();
-
-        setIndicatorStyle({
-          width: rect.width,
-          left: rect.left - navRect.left,
-          opacity: 1,
-        });
-      }
-    } else {
-      setIndicatorStyle({
-        ...indicatorStyle,
-        opacity: 0,
-      });
-    }
-  }, [activeIndex]);
   return (
-    <div id="home" className="min-h-screen">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 py-4 flex justify-center">
-        <div className="bg-white/50 backdrop-blur-xs rounded-full shadow-lg py-3 px-6 flex gap-4 items-center justify-between">
-          <div className="flex items-center">
-            <Avatar
-              size={40}
-              src={config.social.avatar}
-              className="cursor-pointer hover:scale-120 duration-300 ease-[cubic-bezier(0.175, 0.885, 0.32, 1.275)]"
-              onClick={() =>
-                document
-                  .getElementById("home")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            />
-            <span className="ml-2 text-lg font-semibold md:hidden">weizwz</span>
-          </div>
+    <div id='home' className='min-h-screen bg-white dark:bg-gray-950 text-gray-950 dark:text-slate-50'>
+      {/* Sticky Top Navbar */}
+      <header className='sticky top-0 z-50 w-full bg-white/90 dark:bg-gray-950/90 backdrop-blur-md border-b border-gray-950/6 dark:border-white/8'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between'>
+          {/* Brand + Mono Path */}
+          <button type='button' onClick={() => scrollTo('home')} className='flex items-center gap-2.5 cursor-pointer group text-left'>
+            <Avatar size={32} src={config.social.avatar} className=' group-hover:scale-105 transition-transform' />
+            <span className='font-semibold text-base tracking-tight text-gray-950 dark:text-white'>weizwz</span>
+            <span className='text-gray-300 dark:text-slate-700 font-mono text-sm select-none'>/</span>
+            <span className='font-mono text-xs text-gray-500 dark:text-slate-400 hidden sm:inline'>home</span>
+          </button>
 
-          {/* 桌面导航 */}
-          <div
-            className="hidden md:flex items-center relative"
-            ref={navRef}
-            onMouseLeave={handleMouseLeave}
-          >
-              {/* 滑动背景指示器 */}
-              <div
-                className="absolute bg-white/80 border border-blue-500 rounded-full transition-all duration-500"
-                style={{
-                  width: `${indicatorStyle.width}px`,
-                  left: `${indicatorStyle.left}px`,
-                  height: "32px",
-                  opacity: indicatorStyle.opacity,
-                  zIndex: 0,
-                  transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)", // 添加回弹效果
-                }}
-              ></div>
-
-              {/* 导航项 */}
-              {navItems.map((item, index) => (
-                <a
-                  key={index}
-                  className="px-3 py-1.5 text-gray-800 hover:text-blue-500 relative nav-item cursor-pointer"
-                  onMouseEnter={() => handleMouseEnter(index)}
-                  onClick={() =>
-                    document
-                      .getElementById(item.id)
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                >
-                  <span className="relative z-10">{item.title}</span>
-                </a>
+          {/* Desktop Navigation */}
+          <div className='flex items-center gap-2 sm:gap-4'>
+            <nav className='hidden md:flex items-center gap-1'>
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type='button'
+                  onClick={() => scrollTo(item.id)}
+                  className='px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 dark:text-slate-300 hover:text-gray-950 dark:hover:text-white hover:bg-gray-950/4 dark:hover:bg-white/6 transition-colors cursor-pointer'>
+                  {item.title}
+                </button>
               ))}
-            </div>
-          <div className="flex items-center gap-4">
-            {/* 移动端汉堡菜单按钮 */}
-            <div className="md:hidden flex items-center">
-              <Button
-                type="text"
-                icon={<MenuOutlined />}
-                onClick={() => setMobileMenuOpen(true)}
-                className="flex items-center justify-center"
-                aria-label="Open menu"
-              />
-            </div>
+            </nav>
 
-            {/* 博客按钮 */}
+            <span className='hidden md:inline-block h-4 w-px bg-gray-950/10 dark:bg-white/10' />
+
+            {/* Theme Toggle */}
             <Button
-              type="primary"
-              shape="round"
-              href={config.blog.url}
-              target="_blank"
-            >
+              type='text'
+              icon={resolvedTheme === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+              onClick={toggleTheme}
+              aria-label='切换主题'
+              className='flex! items-center justify-center text-gray-600 dark:text-slate-300'
+            />
+
+            {/* Blog CTA */}
+            <Button type='primary' href={config.blog.url} target='_blank' className='hidden sm:inline-flex items-center font-medium'>
               博客
             </Button>
+
+            {/* Mobile Menu Trigger */}
+            <Button
+              type='text'
+              icon={<MenuOutlined />}
+              onClick={() => setMobileMenuOpen(true)}
+              className='md:hidden! flex! items-center justify-center'
+              aria-label='打开菜单'
+            />
           </div>
         </div>
 
-        {/* 移动端抽屉菜单 */}
-        <Drawer
-          placement="right"
-          onClose={() => setMobileMenuOpen(false)}
-          open={mobileMenuOpen}
-          closable={false}
-          size={300}
-        >
-          <div className="p-4">
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex items-center">
-                <Avatar
-                  size={40}
-                  src={config.social.avatar}
-                  className="mr-2"
-                />
-                <span className="ml-2 text-lg font-semibold">weizwz</span>
+        {/* Mobile Drawer */}
+        <Drawer placement='right' onClose={() => setMobileMenuOpen(false)} open={mobileMenuOpen} closable={false} width={280}>
+          <div className='flex flex-col h-full'>
+            <div className='flex justify-between items-center pb-4 mb-4 border-b border-gray-950/8 dark:border-white/10'>
+              <div className='flex items-center gap-2.5'>
+                <Avatar size={32} src={config.social.avatar} />
+                <span className='font-semibold text-base'>weizwz</span>
+                <span className='font-mono text-xs text-gray-400'>/ home</span>
               </div>
-              <Button
-                type="text"
-                icon={<CloseOutlined />}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close menu"
-              />
+              <Button type='text' icon={<CloseOutlined />} onClick={() => setMobileMenuOpen(false)} aria-label='关闭菜单' />
             </div>
 
-            <div className="flex flex-col">
-              {navItems.map((item, index) => (
-                <a
-                  key={index}
-                  className="px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+            <div className='flex flex-col gap-1'>
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type='button'
+                  className='text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 dark:text-slate-200 hover:bg-gray-950/4 dark:hover:bg-white/6 transition-colors cursor-pointer'
                   onClick={() => {
-                    document
-                      .getElementById(item.id)
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    setMobileMenuOpen(false);
-                  }}
-                >
+                    scrollTo(item.id)
+                    setMobileMenuOpen(false)
+                  }}>
                   {item.title}
-                </a>
+                </button>
               ))}
+            </div>
 
-              <div className="border-t border-gray-200 my-4 pt-4">
-                <Button
-                  type="primary"
-                  shape="round"
-                  icon={<ReadOutlined />}
-                  className="mb-3"
-                  href={config.blog.url}
-                  target="_blank"
-                >
-                  博客
-                </Button>
-                <br />
-                <Button
-                  type="default"
-                  shape="round"
-                  icon={<MailOutlined />}
-                  href={config.social.email}
-                >
-                  联系
-                </Button>
-              </div>
+            <div className='mt-6 pt-4 border-t border-gray-950/8 dark:border-white/10 flex flex-col gap-2.5'>
+              <Button type='primary' icon={<ReadOutlined />} href={config.blog.url} target='_blank' block>
+                访问博客
+              </Button>
+              <Button icon={<MailOutlined />} href={config.social.email} block>
+                发送邮件
+              </Button>
             </div>
           </div>
         </Drawer>
-      </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden flex items-center pt-16 md:pt-20 bg-[image:radial-gradient(var(--pattern-fg)_1px,_transparent_0)] bg-[size:10px_10px] bg-fixed [--pattern-fg:var(--color-gray-950)]/5 dark:[--pattern-fg:var(--color-white)]/10">
-        <div className="relative max-w-8xl mx-auto px-4 py-12 md:py-20 w-full">
-          <div className="text-center">
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold mb-2 tracking-tight">
-              <span className="text-black">WEIZWZ </span>
-              <span className="text-gray-400">CODING</span>
-            </h1>
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 md:mb-6 tracking-tight">
-              <span className="text-black">ENGAGE </span>
-              <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-red-500 text-transparent bg-clip-text">
-                FUTURE
+      {/* Main Content Wrapper with Side Hatch Rails */}
+      <div className='relative overflow-x-clip'>
+        {/* Side Vertical Hatch Stripes (visible on xl+ screens, flanking max-w-7xl) */}
+        <div aria-hidden='true' className='pointer-events-none hidden xl:flex justify-between absolute inset-y-0 left-1/2 -translate-x-1/2 w-340 z-20'>
+          <div className='w-10 h-full blueprint-hatch border-x border-gray-950/6 dark:border-white/8' />
+          <div className='w-10 h-full blueprint-hatch border-x border-gray-950/6 dark:border-white/8' />
+        </div>
+
+        {/* Hero Section (Spotlight + Masked Blueprint Dots, Staggered Entrance) */}
+        <section className='relative overflow-hidden border-b border-gray-950/6 dark:border-white/8 hero-spotlight'>
+          {/* Masked Dot Grid Background */}
+          <div aria-hidden='true' className='pointer-events-none absolute inset-0 blueprint-dots-masked' />
+
+          <div className='relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 pt-16 pb-20 md:pt-24 md:pb-28 text-center'>
+            {/* Status & Role Pill */}
+            <div className='animate-hero-enter flex flex-wrap items-center justify-center gap-3 mb-8'>
+              <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 dark:bg-blue-500/12 border border-blue-200/80 dark:border-blue-400/25 shadow-2xs'>
+                <span className='relative flex h-2 w-2'>
+                  <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60' />
+                  <span className='relative inline-flex rounded-full h-2 w-2 bg-blue-600 dark:bg-blue-400' />
+                </span>
+                <span className='font-mono text-xs font-medium tracking-wider uppercase text-blue-700 dark:text-blue-300'>WEIZWZ · FULL-STACK DEVELOPER</span>
+              </div>
+              <span className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-gray-900/70 border border-gray-950/8 dark:border-white/10 font-mono text-xs text-gray-600 dark:text-slate-300'>
+                <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
+                REACT / VUE / NODE
+              </span>
+            </div>
+
+            {/* Main Hero Headline */}
+            <h1 className='animate-hero-enter hero-delay-1 text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-tighter leading-[1.06] text-balance'>
+              <span className='block'>
+                <span className='text-gray-950 dark:text-white'>WEIZWZ </span>
+                <span className='text-gray-400 dark:text-slate-500'>CODING</span>
+              </span>
+              <span className='block mt-1.5'>
+                <span className='text-gray-950 dark:text-white'>ENGAGE </span>
+                <span className='bg-linear-to-r from-blue-600 via-sky-500 to-indigo-600 dark:from-blue-400 dark:via-sky-300 dark:to-indigo-400 text-transparent bg-clip-text animate-gradient-flow'>
+                  FUTURE
+                </span>
               </span>
             </h1>
-            <div className="text-center">
-              <p className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-600 mb-1 md:mb-2">
-                分享编码世界
-              </p>
-              <p className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-400 mb-6 md:mb-8">
-                拥抱现代科技生活
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
+
+            {/* Subtitle */}
+            <p className='animate-hero-enter hero-delay-2 mt-6 text-base sm:text-xl font-medium text-gray-600 dark:text-slate-300 max-w-xl mx-auto'>
+              分享编码世界
+              <span className='mx-2.5 text-blue-500/60 dark:text-blue-400/60'>/</span>
+              <span className='text-gray-500 dark:text-slate-400'>拥抱现代科技生活</span>
+            </p>
+
+            {/* CTA Action Group */}
+            <div className='animate-hero-enter hero-delay-3 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3'>
               <Button
-                type="primary"
-                size="large"
-                shape="round"
-                className="w-full sm:w-auto"
-                onClick={() =>
-                  document
-                    .getElementById("about")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
+                type='primary'
+                size='large'
+                onClick={() => scrollTo('about')}
+                icon={<ArrowRightOutlined />}
+                iconPlacement='end'
+                className='w-full sm:w-auto font-medium shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/25 active:scale-[0.98] transition-all'>
                 了解我
               </Button>
-              <div className="flex gap-3 sm:gap-4 justify-center">
+              <div className='flex items-center gap-2.5 w-full sm:w-auto justify-center'>
                 <Button
-                  size="large"
+                  size='large'
                   icon={<GithubOutlined />}
-                  className="border-gray-300 px-4 py-3 h-auto text-base rounded-full flex-1 sm:flex-none"
-                  shape="round"
                   href={config.social.github + '/weiz-home'}
-                  target="_blank"
-                  aria-label="GitHub"
-                />
+                  target='_blank'
+                  aria-label='GitHub'
+                  className='flex-1 sm:flex-none active:scale-[0.98] transition-transform'>
+                  GitHub
+                </Button>
                 <Button
-                  size="large"
+                  size='large'
                   icon={<MailOutlined />}
-                  className="border-gray-300 px-4 py-3 h-auto text-base rounded-full flex-1 sm:flex-none"
-                  shape="round"
                   href={config.social.email}
-                  aria-label="Email"
-                />
+                  aria-label='Email'
+                  className='flex-1 sm:flex-none active:scale-[0.98] transition-transform'>
+                  Email
+                </Button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Lazy Loaded Sections */}
-      <Suspense fallback={
-        <div className="flex justify-center items-center py-20">
-          <Spin size="large" />
-        </div>
-      }>
-        {/* Recommended Products Section */}
-        <Recommended />
-
-        {/* Project Showcase Section */}
-        <ProjectShowcase />
-
-        {/* Note Showcase Section */}
-        <NoteShowcase />
-
-        {/* Blog Articles Section */}
-        <BlogArticles articles={articles} />
-
-        {/* About Section */}
-        <About />
-
-        {/* Footer */}
-        <Footer />
-      </Suspense>
+        {/* Lazy Loaded Sections */}
+        <Suspense
+          fallback={
+            <div className='flex justify-center items-center py-20'>
+              <Spin size='large' />
+            </div>
+          }>
+          <Recommended />
+          <ProjectShowcase />
+          <NoteShowcase />
+          <BlogArticles articles={articles} />
+          <About />
+          <Footer />
+        </Suspense>
+      </div>
     </div>
-  );
+  )
 }
